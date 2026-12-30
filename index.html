@@ -65,6 +65,9 @@ svg{display:block;width:100%}svg text{font:13px "Shantell Sans",sans-serif;fill:
 .row button,form button{flex:none}#venue{margin-bottom:10px}.year button{display:flex;flex-direction:column;align-items:stretch}.grid td{vertical-align:middle}.cols{row-gap:0}
 .food{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--dot);border-radius:0;padding:8px 2px}.food span:last-child{flex:none}
 .fx{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--dot);padding:8px 0}.fx .row{flex-wrap:nowrap}.fx button{padding:0;width:44px;font-size:20px}
+.kc{margin:8px 0 6px;display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}.kc strong{font-size:32px;line-height:1.1}.kc .soft{margin-left:auto}
+.macs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0}.mac strong{display:block;font-size:20px;line-height:1.2}.mac small{font-size:13px;font-weight:400}.mac .bar{height:9px;margin:4px 0}
+.own{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.own input{padding:8px 6px}
 .closed{border:2px solid var(--p3);border-radius:10px;padding:16px;background:var(--field)}.closed p{margin:8px 0 12px}.big{width:100%;background:var(--p3);color:var(--bg);border-color:var(--p3);font-weight:700}
 .scroll{overflow-x:auto}
 @media(max-width:420px){nav button{padding:4px 2px;font-size:15px}.dayhead h2{font-size:32px}}
@@ -238,161 +241,161 @@ const MENU=[
 {b:["b2","b4"],l:["m9","m5"],d:["m2","m4","m2","m6","m4","m6","m12"],s:["s2","s1"]},
 {b:["b3","b1"],l:["m10","m1"],d:["m6","m3","m6","m9","m3","m9","m5"],s:["s1","s4"]},
 {b:["b4","b2"],l:["m11","m7"],d:["m12","m10","m12","m8","m10","m8","m4"],s:["s3","s1"]}];
-// quick-add foods: name, portion|kcal|protein g. Home-cooked estimates.
-const FOODS=`White rice, 1/2 cup cooked|100|2
-White rice, 1 cup cooked|205|4
-Brown rice, 1 cup cooked|215|5
-Garlic fried rice (sinangag), 1 cup|270|5
-Lugaw, plain, 1 bowl|150|3
-Arroz caldo with chicken, 1 bowl|280|15
-Champorado, 1 bowl|290|6
-Oatmeal, 40 g dry|150|5
-Pandesal, 1 small|100|3
-Loaf bread, 1 slice|75|3
-Whole wheat bread, 1 slice|80|4
-Kamote, boiled, 100 g|85|2
-Saging na saba, boiled, 1 piece|110|1
-Corn on the cob, 1 piece|110|4
-Potato, boiled, 100 g|87|2
-Pancit canton, home style, 1 cup|320|11
-Pancit bihon, 1 cup|280|9
-Instant pancit canton, 1 pack|290|6
-Instant noodle soup, 1 pack|250|5
-Palabok, 1 plate|450|16
-Spaghetti, Filipino style, 1 cup|350|11
-Pasta with tomato sauce, 1 cup|270|9
-Egg, boiled, 1 large|75|6
-Egg, fried, 1 large|95|6
-Scrambled eggs, 2 eggs|200|13
-Egg whites, 100 g|52|11
-Chicken breast, grilled, 100 g cooked|165|31
-Chicken thigh, skinless, 100 g cooked|180|25
-Fried chicken, 1 thigh with skin|280|22
-Fried chicken, 1 drumstick|170|14
-Chicken inasal, leg part|330|32
-Lechon manok, 1/4 chicken|400|38
-Chicken adobo, 1 cup|330|28
-Pork adobo, 1 cup|450|25
-Chicken tinola, 1 bowl|230|25
-Sinigang na baboy, 1 bowl|330|20
-Sinigang na hipon, 1 bowl|170|24
-Bulalo, 1 bowl|400|30
-Nilagang baka, 1 bowl|320|26
-Kare-kare, 1 cup|430|24
-Beef caldereta, 1 cup|390|25
-Menudo, 1 cup|350|20
-Giniling, 1 cup|340|22
-Bistek tagalog, 1 cup|330|28
-Dinuguan, 1 cup|330|24
-Laing, 1/2 cup|230|6
-Bicol express, 1/2 cup|330|13
-Sisig, pork, 1/2 cup|330|18
-Lechon kawali, 100 g|430|20
-Liempo, grilled, 100 g|400|20
-Pork chop, fried, 1 piece|300|24
-Pork tenderloin, 100 g cooked|145|26
-Pork barbecue, 1 stick|140|9
-Isaw, 1 stick|80|6
-Tocino, 100 g|280|16
-Longganisa, 1 piece|140|6
-Tapa, 100 g cooked|230|26
-Hotdog, 1 regular|150|5
-Spam or luncheon meat, 2 slices|180|7
-Bacon, 2 strips|90|6
-Corned beef, canned, 1/2 cup|210|17
-Beef steak, lean, 100 g cooked|200|29
-Burger patty, 100 g cooked|250|25
-Bangus, grilled, 100 g|180|25
-Bangus, fried, 100 g|240|24
-Tilapia, grilled, 100 g|128|26
-Tilapia, fried, 1 medium|230|27
-Galunggong, fried, 1 piece|130|14
-Tuna, grilled, 100 g|140|29
-Canned tuna in water, 1 small can|90|20
-Canned tuna in oil, 1 small can|190|20
-Sardines in tomato sauce, 1 small can|180|17
-Salmon, 100 g cooked|206|22
-Shrimp, 100 g cooked|100|24
-Squid, grilled, 100 g|120|20
-Tuyo, 2 pieces|60|10
-Tofu, firm, 100 g|140|15
-Tokwa't baboy, 1/2 cup|280|18
-Monggo, 1 cup|230|14
-Pinakbet, 1 cup|140|6
-Chopsuey, 1 cup|150|9
-Ginisang gulay, 1 cup|120|4
-Kangkong adobo, 1 cup|90|4
-Ensaladang talong, 1 cup|70|2
-Tortang talong, 1 piece|210|9
-Green salad, no dressing, 1 bowl|35|2
-Salad dressing, creamy, 1 tbsp|75|0
-Atchara, 2 tbsp|30|0
-Lumpiang shanghai, 1 piece|55|2
-Lumpiang gulay, fried, 1 piece|180|4
-Siomai, pork, 1 piece|50|3
-Siopao, asado, 1 piece|280|10
-Chicken nuggets, 1 piece|48|2
-French fries, medium|330|4
-Cheeseburger, regular|300|15
-Pizza, 1 slice|280|12
-Chicken sandwich|400|22
-Shawarma wrap|450|22
-Pho or noodle soup with beef, 1 bowl|420|27
-Sushi roll, 6 pieces|270|9
-Kwek-kwek, 3 pieces|200|9
-Fish balls, 10 pieces|170|7
-Banana cue, 1 stick|220|2
-Turon, 1 piece|200|2
-Bibingka, 1 piece|330|7
-Puto, 1 piece|70|1
-Biko, 1 small slice|220|3
-Leche flan, 1 slice|230|6
-Halo-halo, 1 cup|400|7
-Ice cream, 1/2 cup|140|2
-Fruit salad with cream, 1/2 cup|220|2
-Cake with icing, 1 slice|370|4
-Doughnut, glazed|250|3
-Ensaymada, 1 piece|300|6
-Chocolate, 1 small bar 40 g|215|3
-Cookies, 2 pieces|150|2
-Potato chips, 1 small bag 30 g|160|2
-Chicharon, 20 g|110|12
-Peanuts, 30 g|175|7
-Almonds, 30 g|175|6
-Peanut butter, 1 tbsp|95|4
-Cheese, 1 slice|65|4
-Butter, 1 tsp|35|0
-Cooking oil, 1 tbsp|120|0
-Mayonnaise, 1 tbsp|95|0
-Sugar, 1 tsp|16|0
-Banana, 1 medium|105|1
-Banana, 1 lakatan|75|1
-Mango, 1 whole|200|3
-Mango, 1 cheek|75|1
-Apple, 1 medium|95|0
-Orange, 1 medium|62|1
-Papaya, 1 cup|62|1
-Pineapple, 1 cup|82|1
-Watermelon, 1 cup|46|1
-Grapes, 1 cup|104|1
-Avocado, 1/2|160|2
-Greek yogurt, nonfat, 150 g|90|15
-Yogurt, sweetened, 1 cup|180|6
-Whole milk, 1 cup|150|8
-Low-fat milk, 1 cup|105|8
-Soy milk, unsweetened, 1 cup|80|7
-Whey protein, 1 scoop 30 g|120|24
-Protein bar, 1 bar|210|20
-Taho, 1 cup|190|7
-Black coffee|3|0
-3-in-1 coffee, 1 sachet|90|1
-Latte, whole milk, 12 oz|180|10
-Iced latte, sweetened, 16 oz|260|8
-Milk tea with pearls, medium|400|4
-Soft drink, 1 can|140|0
-Juice drink, 1 glass|120|0
-Beer, 1 bottle 330 ml|145|1
-Red wine, 1 glass|125|0`.split("\n").map(l=>{const[t,k,p]=l.split("|");return{t,k:+k,p:+p}});
+// quick-add foods: name, portion|kcal|protein|fat, and carbs only where alcohol breaks the sum. Home-cooked estimates.
+const FOODS=`White rice, 1/2 cup cooked|100|2|0
+White rice, 1 cup cooked|205|4|0.5
+Brown rice, 1 cup cooked|215|5|2
+Garlic fried rice (sinangag), 1 cup|270|5|6
+Lugaw, plain, 1 bowl|150|3|0.5
+Arroz caldo with chicken, 1 bowl|280|15|6
+Champorado, 1 bowl|290|6|4
+Oatmeal, 40 g dry|150|5|3
+Pandesal, 1 small|100|3|1.5
+Loaf bread, 1 slice|75|3|1
+Whole wheat bread, 1 slice|80|4|1
+Kamote, boiled, 100 g|85|2|0
+Saging na saba, boiled, 1 piece|110|1|0
+Corn on the cob, 1 piece|110|4|1.5
+Potato, boiled, 100 g|87|2|0
+Pancit canton, home style, 1 cup|320|11|10
+Pancit bihon, 1 cup|280|9|8
+Instant pancit canton, 1 pack|290|6|12
+Instant noodle soup, 1 pack|250|5|9
+Palabok, 1 plate|450|16|14
+Spaghetti, Filipino style, 1 cup|350|11|10
+Pasta with tomato sauce, 1 cup|270|9|5
+Egg, boiled, 1 large|75|6|5
+Egg, fried, 1 large|95|6|7
+Scrambled eggs, 2 eggs|200|13|15
+Egg whites, 100 g|52|11|0
+Chicken breast, grilled, 100 g cooked|165|31|3.6
+Chicken thigh, skinless, 100 g cooked|180|25|8
+Fried chicken, 1 thigh with skin|280|22|17
+Fried chicken, 1 drumstick|170|14|10
+Chicken inasal, leg part|330|32|21
+Lechon manok, 1/4 chicken|400|38|26
+Chicken adobo, 1 cup|330|28|22
+Pork adobo, 1 cup|450|25|37
+Chicken tinola, 1 bowl|230|25|11
+Sinigang na baboy, 1 bowl|330|20|24
+Sinigang na hipon, 1 bowl|170|24|3
+Bulalo, 1 bowl|400|30|27
+Nilagang baka, 1 bowl|320|26|18
+Kare-kare, 1 cup|430|24|32
+Beef caldereta, 1 cup|390|25|27
+Menudo, 1 cup|350|20|23
+Giniling, 1 cup|340|22|23
+Bistek tagalog, 1 cup|330|28|22
+Dinuguan, 1 cup|330|24|25
+Laing, 1/2 cup|230|6|20
+Bicol express, 1/2 cup|330|13|29
+Sisig, pork, 1/2 cup|330|18|28
+Lechon kawali, 100 g|430|20|39
+Liempo, grilled, 100 g|400|20|35
+Pork chop, fried, 1 piece|300|24|22
+Pork tenderloin, 100 g cooked|145|26|4
+Pork barbecue, 1 stick|140|9|8
+Isaw, 1 stick|80|6|6
+Tocino, 100 g|280|16|14
+Longganisa, 1 piece|140|6|11
+Tapa, 100 g cooked|230|26|12
+Hotdog, 1 regular|150|5|13
+Spam or luncheon meat, 2 slices|180|7|16
+Bacon, 2 strips|90|6|7
+Corned beef, canned, 1/2 cup|210|17|15
+Beef steak, lean, 100 g cooked|200|29|9
+Burger patty, 100 g cooked|250|25|16
+Bangus, grilled, 100 g|180|25|8.5
+Bangus, fried, 100 g|240|24|15
+Tilapia, grilled, 100 g|128|26|2.7
+Tilapia, fried, 1 medium|230|27|13
+Galunggong, fried, 1 piece|130|14|8
+Tuna, grilled, 100 g|140|29|2
+Canned tuna in water, 1 small can|90|20|1
+Canned tuna in oil, 1 small can|190|20|12
+Sardines in tomato sauce, 1 small can|180|17|11
+Salmon, 100 g cooked|206|22|12.5
+Shrimp, 100 g cooked|100|24|0.5
+Squid, grilled, 100 g|120|20|2
+Tuyo, 2 pieces|60|10|2
+Tofu, firm, 100 g|140|15|8
+Tokwa't baboy, 1/2 cup|280|18|21
+Monggo, 1 cup|230|14|5
+Pinakbet, 1 cup|140|6|8
+Chopsuey, 1 cup|150|9|7
+Ginisang gulay, 1 cup|120|4|7
+Kangkong adobo, 1 cup|90|4|6
+Ensaladang talong, 1 cup|70|2|1
+Tortang talong, 1 piece|210|9|15
+Green salad, no dressing, 1 bowl|35|2|0
+Salad dressing, creamy, 1 tbsp|75|0|8
+Atchara, 2 tbsp|30|0|0
+Lumpiang shanghai, 1 piece|55|2|3.5
+Lumpiang gulay, fried, 1 piece|180|4|10
+Siomai, pork, 1 piece|50|3|3
+Siopao, asado, 1 piece|280|10|7
+Chicken nuggets, 1 piece|48|2|3
+French fries, medium|330|4|16
+Cheeseburger, regular|300|15|13
+Pizza, 1 slice|280|12|11
+Chicken sandwich|400|22|18
+Shawarma wrap|450|22|20
+Pho or noodle soup with beef, 1 bowl|420|27|10
+Sushi roll, 6 pieces|270|9|5
+Kwek-kwek, 3 pieces|200|9|11
+Fish balls, 10 pieces|170|7|6
+Banana cue, 1 stick|220|2|5
+Turon, 1 piece|200|2|6
+Bibingka, 1 piece|330|7|11
+Puto, 1 piece|70|1|1
+Biko, 1 small slice|220|3|6
+Leche flan, 1 slice|230|6|8
+Halo-halo, 1 cup|400|7|9
+Ice cream, 1/2 cup|140|2|7
+Fruit salad with cream, 1/2 cup|220|2|11
+Cake with icing, 1 slice|370|4|16
+Doughnut, glazed|250|3|14
+Ensaymada, 1 piece|300|6|14
+Chocolate, 1 small bar 40 g|215|3|12
+Cookies, 2 pieces|150|2|7
+Potato chips, 1 small bag 30 g|160|2|10
+Chicharon, 20 g|110|12|7
+Peanuts, 30 g|175|7|15
+Almonds, 30 g|175|6|15
+Peanut butter, 1 tbsp|95|4|8
+Cheese, 1 slice|65|4|5
+Butter, 1 tsp|35|0|4
+Cooking oil, 1 tbsp|120|0|13.6
+Mayonnaise, 1 tbsp|95|0|10
+Sugar, 1 tsp|16|0|0
+Banana, 1 medium|105|1|0.4
+Banana, 1 lakatan|75|1|0
+Mango, 1 whole|200|3|1
+Mango, 1 cheek|75|1|0
+Apple, 1 medium|95|0|0
+Orange, 1 medium|62|1|0
+Papaya, 1 cup|62|1|0
+Pineapple, 1 cup|82|1|0
+Watermelon, 1 cup|46|1|0
+Grapes, 1 cup|104|1|0
+Avocado, 1/2|160|2|15
+Greek yogurt, nonfat, 150 g|90|15|0.5
+Yogurt, sweetened, 1 cup|180|6|3
+Whole milk, 1 cup|150|8|8
+Low-fat milk, 1 cup|105|8|2.5
+Soy milk, unsweetened, 1 cup|80|7|4
+Whey protein, 1 scoop 30 g|120|24|1.5
+Protein bar, 1 bar|210|20|7
+Taho, 1 cup|190|7|3
+Black coffee|3|0|0
+3-in-1 coffee, 1 sachet|90|1|2.5
+Latte, whole milk, 12 oz|180|10|9
+Iced latte, sweetened, 16 oz|260|8|8
+Milk tea with pearls, medium|400|4|8
+Soft drink, 1 can|140|0|0
+Juice drink, 1 glass|120|0|0
+Beer, 1 bottle 330 ml|145|1|0|13
+Red wine, 1 glass|125|0|0|4`.split("\n").map(l=>{const[t,k,p,f,c]=l.split("|");return{t,k:+k,p:+p,f:+f,c:c?+c:Math.max(0,(k-4*p-9*f)/4)}});
 // ---------- APP ----------
 const $=q=>document.querySelector(q),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const pad=n=>String(n).padStart(2,"0"),key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),D=k=>{const[a,b,c]=k.split("-");return new Date(+a,b-1,+c,12)};
@@ -401,7 +404,7 @@ const dow=k=>(D(k).getDay()+6)%7,wk=k=>k<W1?0:Math.floor(diff(W1,k)/7)+1,ph=w=>P
 const deload=w=>w>0&&w<49&&w%8==0,clamp=k=>k<FIRST?FIRST:k>LAST?LAST:k;
 const fmt=(k,o)=>D(k).toLocaleDateString("en-US",o),num=v=>{const n=parseFloat(String(v??"").replace(",","."));return isFinite(n)?n:null},slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"_").slice(0,60);
 const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v=="object"&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:1)):v);
-let days={},set0={kcal:1400,protein:95,venue:"gym",cook:1,off:{},add:[],...GOAL},cfg={...set0},tab="day",cur=clamp(key(new Date())),mon=Math.max(0,cur<DAY1?0:D(cur).getMonth()),planW=Math.max(1,wk(cur)),draft={},open=new Set(),db=null,ai=null,ready=false,photo=false,msg="",note="",busy=false;
+let days={},set0={kcal:1400,protein:95,fat:45,venue:"gym",cook:1,off:{},add:[],...GOAL},cfg={...set0},tab="day",cur=clamp(key(new Date())),mon=Math.max(0,cur<DAY1?0:D(cur).getMonth()),planW=Math.max(1,wk(cur)),draft={},open=new Set(),db=null,ai=null,ready=false,photo=false,msg="",note="",busy=false;
 const day=k=>days[k]||{};
 // ----- saving -----
 const dirty=new Set(),flying=new Set();let timer,failed=false;
@@ -436,9 +439,14 @@ function sess(w,i){const p=ph(w);
 function session(k){const i=sidx(k);return i==null?null:sess(wk(k),i)}
 ML.fam=["Family lunch: one plate, protein first","m",550,30,{}];
 function menu(w,i){const m=MENU[(w+3)%4];return{b:m.b[i%2],l:i==6?"fam":m.l[i<3?0:1],s:m.s[i%2],d:m.d[i]}}
+const MF={b1:12,b2:4.5,b3:6,b4:12,m1:11,m2:10,m3:11,m4:3,m5:12,m6:6,m7:14,m8:5,m9:4,m10:14,m11:7,m12:4,s1:1,s2:10,s3:0.5,s4:9,fam:20};
+const mealM=id=>{const[, ,k,p]=ML[id],f=MF[id];return{k,p,f,c:(k-4*p-9*f)/4}};
 const SL={b:"Breakfast",l:"Lunch",s:"Snack",d:"Dinner"};
 const meals=k=>{const m=menu(wk(k),dow(k)),o=day(k).m||{};return Object.keys(SL).map(s=>({s,id:ML[o[s]?.id]?o[s].id:m[s],on:!!o[s]?.on}))};
-function eaten(k){let c=0,p=0,n=0;if(k>=DAY1)for(const m of meals(k))if(m.on){c+=ML[m.id][2];p+=ML[m.id][3];n++}for(const x of day(k).x||[]){c+=x.k;p+=x.p;n++}return{c,p,n}}
+// carbs and fat of a logged food: saved numbers, else the food list by name, else unknown
+function mac(x){if(x.f!=null)return x;const m=FOODS.find(f=>f.t.toLowerCase()==x.t.toLowerCase()),q=x.q||1;return m?{f:m.f*q,c:m.c*q}:null}
+function eaten(k){let c=0,p=0,n=0,cb=0,f=0,un=0;if(k>=DAY1)for(const m of meals(k))if(m.on){const z=mealM(m.id);c+=z.k;p+=z.p;cb+=z.c;f+=z.f;n++}for(const x of day(k).x||[]){c+=x.k;p+=x.p;n++;const z=mac(x);if(z){cb+=z.c;f+=z.f}else un++}return{c,p,n,cb,f,un}}
+const carbT=k=>Math.max(0,Math.round((kcalT(k)-cfg.protein*4-cfg.fat*9)/4));
 const exs=k=>{const s=session(k);return s?(day(k).min?s.list.slice(0,2):s.list):[]};
 function has(k,id){const d=day(k);if(d.h&&id in d.h)return!!d.h[id];
  if(id=="steps")return stepsN(k)>=stepsT(k);if(id=="protein")return eaten(k).p>=cfg.protein;if(id=="log")return eaten(k).n>=3;
@@ -473,10 +481,10 @@ function carried(k){const out=[];if(!canShow(k))return out;for(let o=FIRST;o<k;o
 const openItems=k=>tasks(k).filter(t=>!NOROLL.test(t)&&!day(k).ck?.[slug(t)]).length+(day(k).bj||[]).filter(b=>b.s=="t").length+carried(k).filter(c=>!c.on).length;
 // ----- food search -----
 let found=[];
-function usual(){const m={};for(const k of Object.keys(days).sort())for(const x of days[k].x||[]){const q=x.q||1,e=m[x.t.toLowerCase()]??={n:0};Object.assign(e,{t:x.t,k:x.u?.[0]??x.k/q,p:x.u?.[1]??x.p/q,n:e.n+1})}return Object.values(m).sort((a,b)=>b.n-a.n)}
+function usual(){const m={};for(const k of Object.keys(days).sort())for(const x of days[k].x||[]){const q=x.q||1,e=m[x.t.toLowerCase()]??={n:0};Object.assign(e,{t:x.t,k:x.u?.[0]??x.k/q,p:x.u?.[1]??x.p/q,...(z=>z?{f:z.f/q,c:z.c/q}:{})(mac(x)),n:e.n+1})}return Object.values(m).sort((a,b)=>b.n-a.n)}
 function pRes(){const q=(draft.xt||"").toLowerCase().trim(),mine=usual(),seen=new Set(mine.map(x=>x.t.toLowerCase())),w=q.split(/\s+/);
  found=q?[...mine,...FOODS.filter(f=>!seen.has(f.t.toLowerCase()))].filter(f=>w.every(z=>f.t.toLowerCase().includes(z))).slice(0,8):mine.slice(0,6);
- return(found.length?`<p class="sm soft" style="margin:8px 0 0">${q?"Tap to add":"Your usual foods"}</p>`+found.map((f,n)=>`<button class="food" id="fd_${n}" data-a="food" data-v="${n}"><span>${esc(f.t)}</span><span class="sm soft">${Math.round(f.k)} kcal, ${Math.round(f.p)} g</span></button>`).join(""):q?`<p class="sm" style="margin:8px 0 0">Not on the list. Add its numbers once below and it will show up here next time.</p>`:"")}
+ return(found.length?`<p class="sm soft" style="margin:8px 0 0">${q?"Tap to add":"Your usual foods"}</p>`+found.map((f,n)=>`<button class="food" id="fd_${n}" data-a="food" data-v="${n}"><span>${esc(f.t)}</span><span class="sm soft">${gm(f)}</span></button>`).join(""):q?`<p class="sm" style="margin:8px 0 0">Not on the list. Add its numbers once below and it will show up here next time.</p>`:"")}
 // ----- closing the day -----
 function vClose(k){const d=day(k),e=eaten(k),n=openItems(k),s=session(k),nx=add(k,1);
  if(d.closed){const l=exs(k),done=l.filter(x=>(d.tr?.[x.id]?.s||[]).some(q=>q?.d)).length;
@@ -490,7 +498,10 @@ const fld=(f,label,v,ph="",extra="")=>`<label for="f_${f}">${label}<input id="f_
 function pProg(){const k=cur;if(k<DAY1)return`<p class="soft">${diff(k,DAY1)} ${diff(k,DAY1)==1?"day":"days"} until Day 1. Set the stage.</p>`;const s=score(k);return`<div class="bar" role="img" aria-label="${Math.round(s*100)} percent of today's habits done"><i style="width:${s*100}%"></i></div><p class="sm soft" style="margin:4px 0">${Math.round(s*100)}% of habits done${s>=.6?". This day counts.":". 60% makes it a kept day."}</p>`}
 function pHab(){const k=cur,d=day(k);if(k<DAY1)return"";const l=habits(k).filter(h=>!d.min||MIN.includes(h[0]));
  return l.map(h=>ck("hab",h[0],has(k,h[0]),esc(h[1])+(h[0]=="protein"?` (${cfg.protein} g)`:h[0]=="steps"?` (${stepsT(k).toLocaleString()}${k>lock?", locked in":""})`:h[0]=="move"&&d.min?" (15 minutes)":""))).join("")}
-function pTot(){const e=eaten(cur),t=kcalT(cur);return`<div class="tot"><span><strong>${Math.round(e.c)}</strong>of ${t} kcal</span><span><strong>${Math.round(e.p)} g</strong>of ${cfg.protein} g protein</span></div>`}
+const gm=(z,k)=>`${Math.round(z.k??k)} kcal${z.p!=null?`, P ${Math.round(z.p)}`:""}${z.f!=null?`, C ${Math.round(z.c)}, F ${Math.round(z.f)}`:""}`;
+function pLine(){const e=eaten(cur);return`<button id="tofood" data-a="tofood" class="sm" style="width:100%;margin:10px 0"><strong>${Math.round(e.c).toLocaleString()}</strong> / ${kcalT(cur).toLocaleString()} kcal &nbsp; P <strong>${Math.round(e.p)}</strong>/${cfg.protein} &nbsp; C <strong>${Math.round(e.cb)}</strong>/${carbT(cur)} &nbsp; F <strong>${Math.round(e.f)}</strong>/${cfg.fat}</button>`}
+function pTot(){const e=eaten(cur),t=kcalT(cur),left=(v,m,u)=>v>m?Math.round(v-m)+u+" over":Math.round(m-v)+u+" left",b=(n,v,m,cl)=>`<div class="mac"><span class="sm">${n}</span><strong>${Math.round(v)}<small> / ${m} g</small></strong><div class="bar"><i class="${cl}" style="width:${Math.min(100,m?v/m*100:0)}%"></i></div><span class="sm soft">${cl=="pr"&&v>=m?"Target hit":left(v,m," g")}</span></div>`;
+ return`<div class="kc"><strong>${Math.round(e.c).toLocaleString()}</strong> of ${t.toLocaleString()} kcal<span class="soft">${left(e.c,t," kcal")}</span></div><div class="bar"><i style="width:${Math.min(100,e.c/t*100)}%"></i></div><div class="macs">${b("Protein",e.p,cfg.protein,"pr")}${b("Carbs",e.cb,carbT(cur),"cb")}${b("Fat",e.f,cfg.fat,"ft")}</div>${e.un?`<p class="sm soft" style="margin:4px 0">Carbs and fat are missing for ${e.un} ${e.un==1?"food":"foods"} you typed in.</p>`:""}`}
 function vDay(){const k=cur,d=day(k),w=wk(k),p=w?ph(w):null,s=session(k),i=dow(k),today=key(new Date());
  let work="";
  if(k>=DAY1&&s){work=`<section><h3><span class="hl">${s.name}</span></h3><div class="row"><span class="soft sm">Start with 5 slow 360 breaths: fill your ribs, sides and back, then exhale fully. Warm up 5 minutes, then one light set of each big lift. Exhale on the hard part of every rep.</span><button class="mini" id="venue" data-a="venue">At ${ven(k)=="gym"?"the gym":"home"}, switch</button>${trained(k)||d.closed?"":`<button class="mini" id="skip" data-a="skip">Can't train today</button>`}</div>${DOWS[i]!==s.i?`<p class="note sm">Planned for ${["Monday","Tuesday","Thursday","Friday"][s.i]}, moved here because the week shifted.</p>`:""}`+
@@ -498,9 +509,9 @@ function vDay(){const k=cur,d=day(k),w=wk(k),p=w?ph(w):null,s=session(k),i=dow(k
  return`<div class="ex"><h4>${x[h]}</h4><div class="sm">${e.s} sets of ${e.lo} to ${e.hi}${x[3]=="s"?" seconds":""}</div><div class="sm soft">${esc(t.t)}</div><details data-k="${e.id}" ${open.has(e.id)?"open":""}><summary>How to do it</summary><p class="sm" style="margin:0 0 6px">${x[2]}</p></details>`+
  Array.from({length:Math.max(e.s,log.length)},(_,n)=>{const q=log[n]||{},prev=log[n-1]||{};return`<div class="set"><span class="soft sm">Set ${n+1}</span><input id="w_${e.id}_${n}" data-s="${e.id}|${n}|w" inputmode="decimal" autocomplete="off" aria-label="${x[h]} set ${n+1} kilograms" value="${esc(q.w)}" placeholder="${esc(prev.w||t.w||"kg")}"><input id="r_${e.id}_${n}" data-s="${e.id}|${n}|r" inputmode="numeric" autocomplete="off" aria-label="${x[h]} set ${n+1} ${x[3]=="s"?"seconds":"reps"}" value="${esc(q.r)}" placeholder="${x[3]=="s"?"sec":"reps"} ${e.lo}"><button id="t_${e.id}_${n}" data-a="set" data-v="${e.id}|${n}|${e.lo}|${esc(t.w)}" aria-label="Set ${n+1} done" aria-pressed="${!!q.d}">${q.d?"×":""}</button></div>`}).join("")+`</div>`}).join("")+(d.min||deload(w)?"":ck("tick",s.fin,d.ck?.[slug(s.fin)],s.fin))+`</section>`}
  else if(k>=DAY1){const r=d.skip?["No workout today",["10 to 15 minute walk, if you can"]]:REST[i]||["Easy movement",["30 minute walk"]],lf=w&&i==6?sched(w).left:[];work=`<section><h3><span class="hl">${r[0]}</span></h3>${d.skip?`<p>It moves to the next free day this week.</p><button id="skip" data-a="skip">I can train after all</button>`:""}${lf.length?`<p class="note sm">${lf.map(n=>SES[n]).join(" and ")} didn't fit this week. Let it go. Monday starts fresh.</p>`:""}${r[1].map(t=>ck("tick",t,d.ck?.[slug(t)],t)).join("")}</section>`}
- const food=`<section><h3><span class="hl">Food</span></h3><div id="ptot">${pTot()}</div>`+(k>=DAY1?meals(k).map(m=>{const x=ML[m.id];return`<div class="meal">${ck("eat",m.s,m.on,`<strong>${SL[m.s]}</strong> ${x[0]}<br><span class="sm soft">about ${x[2]} kcal, ${x[3]} g protein</span>`)}<button id="sw_${m.s}" data-a="swap" data-v="${m.s}" aria-label="Swap ${SL[m.s]}">Swap</button></div>`}).join(""):"")+
- (d.x||[]).map((x,n)=>`<div class="fx"><span>${esc(x.t)}<br><span class="sm soft">${esc(x.k)} kcal, ${esc(x.p)} g protein</span></span><div class="row"><button id="qm_${n}" data-a="qty" data-v="${n}|-0.5" aria-label="Half a portion less">−</button><span>${x.q||1}</span><button id="qp_${n}" data-a="qty" data-v="${n}|0.5" aria-label="Half a portion more">+</button><button id="dx_${n}" data-a="delx" data-v="${n}" class="soft" aria-label="Remove ${esc(x.t)}">×</button></div></div>`).join("")+
- `<p style="margin:14px 0 6px"><strong>${k>=DAY1?"Ate something else?":"What did you eat?"}</strong></p><input id="f_xt" data-d="xt" value="${esc(draft.xt)}" placeholder="Search food: adobo, rice, latte" aria-label="Search food" autocomplete="off"><div id="res">${pRes()}</div><div class="row" style="margin-top:8px">${ai?`<button id="est" data-a="est" ${busy?"disabled":""}>${busy?"Estimating":"Estimate with Claude"}</button>`:""}${photo?`<button id="snap" data-a="snap" ${busy?"disabled":""}>Use a photo</button><input type="file" id="pic" accept="image/jpeg,image/png,image/webp" hidden>`:""}</div><p class="sm soft" style="margin:12px 0 4px">Not listed? Type its name above, then its numbers.</p><div class="row" style="flex-wrap:nowrap"><input id="f_xk" data-d="xk" inputmode="decimal" value="${esc(draft.xk)}" placeholder="kcal" aria-label="Calories"><input id="f_xp" data-d="xp" inputmode="decimal" value="${esc(draft.xp)}" placeholder="protein g" aria-label="Protein grams"><button id="addx" data-a="addx">Add</button></div><p class="sm" role="status">${esc(msg)}</p></section>`;
+ const food=`<section id="food"><h3><span class="hl">Food</span></h3><div id="ptot">${pTot()}</div>`+(k>=DAY1?meals(k).map(m=>{const x=ML[m.id];return`<div class="meal">${ck("eat",m.s,m.on,`<strong>${SL[m.s]}</strong> ${x[0]}<br><span class="sm soft">${gm(mealM(m.id))}</span>`)}<button id="sw_${m.s}" data-a="swap" data-v="${m.s}" aria-label="Swap ${SL[m.s]}">Swap</button></div>`}).join(""):"")+
+ (d.x||[]).map((x,n)=>`<div class="fx"><span>${esc(x.t)}<br><span class="sm soft">${esc(gm({k:x.k,p:x.p,...(z=>z?{c:z.c,f:z.f}:{})(mac(x))}))}</span></span><div class="row"><button id="qm_${n}" data-a="qty" data-v="${n}|-0.5" aria-label="Half a portion less">−</button><span>${x.q||1}</span><button id="qp_${n}" data-a="qty" data-v="${n}|0.5" aria-label="Half a portion more">+</button><button id="dx_${n}" data-a="delx" data-v="${n}" class="soft" aria-label="Remove ${esc(x.t)}">×</button></div></div>`).join("")+
+ `<p style="margin:14px 0 6px"><strong>${k>=DAY1?"Ate something else?":"What did you eat?"}</strong></p><input id="f_xt" data-d="xt" value="${esc(draft.xt)}" placeholder="Search food: adobo, rice, latte" aria-label="Search food" autocomplete="off"><div id="res">${pRes()}</div><div class="row" style="margin-top:8px">${ai?`<button id="est" data-a="est" ${busy?"disabled":""}>${busy?"Estimating":"Estimate with Claude"}</button>`:""}${photo?`<button id="snap" data-a="snap" ${busy?"disabled":""}>Use a photo</button><input type="file" id="pic" accept="image/jpeg,image/png,image/webp" hidden>`:""}</div><p class="sm soft" style="margin:12px 0 4px">Not listed? Type its name above, then its numbers. Carbs and fat are optional.</p><div class="own">${[["xk","kcal","Calories"],["xp","protein","Protein grams"],["xc","carbs","Carbs grams"],["xf","fat","Fat grams"]].map(([f,ph,l])=>`<input id="f_${f}" data-d="${f}" inputmode="decimal" autocomplete="off" value="${esc(draft[f])}" placeholder="${ph}" aria-label="${l}">`).join("")}</div><button id="addx" data-a="addx" style="margin-top:8px">Add this food</button><p class="sm" role="status">${esc(msg)}</p></section>`;
  const body=`<section><h3><span class="hl">Numbers</span></h3><div class="two">${fld("kg","Weight, kg",d.kg)}${fld("steps","Steps",d.steps)}${fld("sleep","Sleep, hours",d.sleep)}</div>${i==6||RUN[k]||ONEOFF[k]||k.slice(8)=="01"||d.waist?`<div class="two" style="margin-top:10px">${["waist","hips","thigh","arm"].map(f=>fld(f,f[0].toUpperCase()+f.slice(1)+", inches",d[f])).join("")}</div>`:""}</section>`;
  const list=(t,a)=>`<section><h3><span class="hl">${t}</span></h3>${a.map(x=>ck("tick",x,d.ck?.[slug(x)]&&d.ck[slug(x)]!="drop",esc(x)+(d.ck?.[slug(x)]=="drop"?' <span class="sm soft">(let go)</span>':""))).join("")}</section>`;
  const cl=carried(k),from=c=>c.o==add(k,-1)?"yesterday":fmt(c.o,{month:"short",day:"numeric"}),roll=cl.length&&!d.min?`<section id="roll"><h3><span class="hl">Moved from earlier</span></h3>${cl.map((c,n)=>`<div class="meal">${ck("ctick",c.o+"|"+(c.id??"b"+c.n),c.on,esc(c.t)+` <span class="sm soft">from ${from(c)}</span>`)}${c.on?"":`<button id="cd_${n}" data-a="cdrop" data-v="${c.o}|${c.id??"b"+c.n}">Let go</button>`}</div>`).join("")}${cl.filter(c=>!c.on).length>4?`<button id="cda" data-a="cdrop" data-v="all" style="margin-top:8px">Let all of these go</button>`:""}</section>`:"";
@@ -509,7 +520,7 @@ function vDay(){const k=cur,d=day(k),w=wk(k),p=w?ph(w):null,s=session(k),i=dow(k
  const bj=`<section><h3><span class="hl">Rapid log</span></h3><p class="sm soft" style="margin:0 0 6px">Tap the bullet: • to do, × done, ○ event, – note. Unfinished to-dos move to the next day on their own.</p>${(d.bj||[]).map((b,n)=>`<div class="bj"><button id="b_${n}" data-a="bul" data-v="${n}" aria-label="Change bullet">${SY[b.s]||"•"}</button><span class="${b.s=="x"?"x":""}">${esc(b.t)}</span><button id="bd_${n}" data-a="delb" data-v="${n}" aria-label="Delete entry" class="soft">⌫</button></div>`).join("")}<form class="row" style="flex-wrap:nowrap" id="bform"><input id="f_bj" data-d="bj" value="${esc(draft.bj)}" placeholder="Add a line" aria-label="New entry"><button id="addb">Add</button></form></section>`;
  const refl=`<section><h3><span class="hl">Tonight</span></h3><label for="f_j" style="font-size:16px">${ASK[((diff(DAY1,k)%ASK.length)+ASK.length)%ASK.length]}</label><textarea id="f_j" data-f="j" rows="4" style="margin-top:6px">${esc(d.j)}</textarea></section>`;
  return`<div class="dayhead"><button id="prev" data-a="go" data-v="-1" aria-label="Previous day" ${k==FIRST?"disabled":""}>‹</button><div><h2>${fmt(k,{weekday:"long",month:"long",day:"numeric"})}</h2><span class="soft">${k>=DAY1?`Day ${diff(DAY1,k)+1} of 365`:"Getting ready"}${p?`, week ${w}, ${p.n}${deload(w)?" (deload)":""}`:""}</span></div><button id="next" data-a="go" data-v="1" aria-label="Next day" ${k==LAST?"disabled":""}>›</button></div>
- ${k==today&&days[add(k,-1)]&&!day(add(k,-1)).closed?`<p class="note row" style="justify-content:space-between"><span>Yesterday isn't finished yet.</span><button id="yest" data-a="yest">Finish it</button></p>`:""}<div id="pprog">${pProg()}</div>${w?`<p class="focus"><span class="hl">This week: ${FOC[w-1]}</span></p>`:""}
+ ${k==today&&days[add(k,-1)]&&!day(add(k,-1)).closed?`<p class="note row" style="justify-content:space-between"><span>Yesterday isn't finished yet.</span><button id="yest" data-a="yest">Finish it</button></p>`:""}<div id="pprog">${pProg()}</div><div id="pline">${pLine()}</div>${w?`<p class="focus"><span class="hl">This week: ${FOC[w-1]}</span></p>`:""}
  <div class="row">${k!=today&&today>=FIRST&&today<=LAST?`<button id="today" data-a="today">Back to today</button>`:""}${k>=DAY1?`<button id="min" data-a="min" aria-pressed="${!!d.min}">${d.min?"Back to the full day":"Hard day? Do the minimum"}</button>`:""}</div>
  <div class="cols"><div>${k>=DAY1?`<section><h3><span class="hl">Habits</span></h3><div id="phab">${pHab()}</div></section>`:""}${d.min?"":roll+list(RUN[k]?"Before Day 1":"Today's list",tasks(k))}${i==6&&!d.min&&k>=DAY1&&w<52?list("Batch cook, 90 minutes",batch(w+1)):""}${!d.min&&w&&i==0&&canShow(k)?late(add(k,-1),"Batch cook, not finished yet",batch(w)):""}${work}</div>
  <div>${food}${!d.min&&w&&(i==6||i==0)&&w<52&&canShow(k)?late(add(k,i==6?-1:-2),"Shopping, not finished yet",shop(i==6?w+1:w)):""}${i==5&&k>=DAY1&&w<52&&!d.min?list("Shopping for week "+(w+1),shop(w+1)):""}${body}${bj}${refl}<div id="pclose">${vClose(k)}</div></div></div>`}
@@ -542,7 +553,7 @@ function chart(){const s=$("#chart");if(!s)return;const W=s.clientWidth,H=300,ws
  if(ws.length>1)h+=`<polyline fill="none" stroke="var(--p3)" stroke-width="3" points="${ws.map(p=>{const a=ws.filter(q=>q[0]<=p[0]&&q[0]>add(p[0],-7));return x(p[0])+","+y(avg(a.map(q=>q[1])))}).join(" ")}"/>`;
  h+=ws.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="var(--p2)"><title>${fmt(p[0],{month:"short",day:"numeric"})}: ${p[1]} kg</title></circle>`).join("");s.innerHTML=h}
 function vPlan(){const p=ph(planW),h=cfg.venue=="home"?1:0,DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],mk=add(W1,(planW-1)*7);
- return`<h2><span class="hl">Settings</span></h2><div class="two" style="margin:10px 0 6px"><label for="c_venue">Where I train<select id="c_venue" data-c="venue"><option value="gym" ${h?"":"selected"}>Gym</option><option value="home" ${h?"selected":""}>Home, dumbbells and bands</option></select></label>${[["kcal","Calories a day"],["protein","Protein, grams"],["cook","People eating lunch and dinner"],["from","Start weight, kg"],["to","Goal weight, kg"],["stretch","Stretch weight, kg"]].map(([f,l])=>`<label for="c_${f}">${l}<input id="c_${f}" data-c="${f}" inputmode="numeric" value="${esc(cfg[f])}"></label>`).join("")}</div><p class="sm soft">Calories can't go below 1,200. Deload weeks and December add 300 automatically. Once you log a 10,000 step day, your target stays at 10,000 for good.</p>${window.phone?`<section style="margin-top:20px"><h3><span class="hl">Backup</span></h3><p class="sm">Your journal is saved only on this phone. Save a copy every Sunday.</p><div class="row"><button id="bk" data-a="backup">Save a backup</button><button id="rs" data-a="restore">Restore from a backup</button><input type="file" id="bkf" accept=".json,application/json" hidden></div><p class="sm" role="status">${esc(note)}</p></section>`:""}
+ return`<h2><span class="hl">Settings</span></h2><div class="two" style="margin:10px 0 6px"><label for="c_venue">Where I train<select id="c_venue" data-c="venue"><option value="gym" ${h?"":"selected"}>Gym</option><option value="home" ${h?"selected":""}>Home, dumbbells and bands</option></select></label>${[["kcal","Calories a day"],["protein","Protein, grams"],["fat","Fat, grams"],["cook","People eating lunch and dinner"],["from","Start weight, kg"],["to","Goal weight, kg"],["stretch","Stretch weight, kg"]].map(([f,l])=>`<label for="c_${f}">${l}<input id="c_${f}" data-c="${f}" inputmode="numeric" value="${esc(cfg[f])}"></label>`).join("")}</div><p class="sm soft">Carbs fill whatever calories are left: ${carbT(clamp(key(new Date())))} g right now. Calories can't go below 1,200. Deload weeks and December add 300 automatically. Once you log a 10,000 step day, your target stays at 10,000 for good.</p>${window.phone?`<section style="margin-top:20px"><h3><span class="hl">Backup</span></h3><p class="sm">Your journal is saved only on this phone. Save a copy every Sunday.</p><div class="row"><button id="bk" data-a="backup">Save a backup</button><button id="rs" data-a="restore">Restore from a backup</button><input type="file" id="bkf" accept=".json,application/json" hidden></div><p class="sm" role="status">${esc(note)}</p></section>`:""}
  <div class="dayhead" style="margin-top:28px"><button id="wp" data-a="pw" data-v="-1" aria-label="Previous week" ${planW>1?"":"disabled"}>‹</button><div><h2>Week ${planW}: ${p.n}</h2><span class="soft">Starts ${fmt(mk,{month:"long",day:"numeric"})}${deload(planW)?". Deload":""}</span></div><button id="wn" data-a="pw" data-v="1" aria-label="Next week" ${planW<52?"":"disabled"}>›</button></div><p>${p.why}</p>
  <div class="cols">${[0,1,3,4].map(i=>{const s=sess(planW,DOWS[i]);return`<section><h3>${DN[i]}: ${s.name}</h3><table><tbody>${s.list.map(e=>`<tr><td>${EX[e.id][h]}</td><td style="white-space:nowrap">${e.s} × ${e.lo}-${e.hi}</td></tr>`).join("")}</tbody></table></section>`}).join("")}
  <section><h3>Menu</h3><table class="stack"><thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Snack</th><th>Dinner</th></tr></thead><tbody>${DN.map((n,i)=>{const m=menu(planW,i);return`<tr><td><strong>${n}</strong></td>${["b","l","s","d"].map(s=>`<td>${ML[m[s]][0]}</td>`).join("")}</tr>`}).join("")}</tbody></table></section>
@@ -553,33 +564,33 @@ function vPlan(){const p=ph(planW),h=cfg.venue=="home"?1:0,DN=["Mon","Tue","Wed"
 // ----- render -----
 const V={day:vDay,month:vMonth,year:vYear,body:vBody,plan:vPlan};
 function render(){findLock();const id=document.activeElement?.id;$("#nav").innerHTML=Object.keys(V).map(t=>`<button id="n_${t}" data-a="tab" data-v="${t}" aria-pressed="${t==tab}">${t[0].toUpperCase()+t.slice(1)}</button>`).join("");$("#app").innerHTML=V[tab]();for(const t of document.querySelectorAll(".stack"))for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=t.rows[0].cells[i].textContent);if(id)document.getElementById(id)?.focus({preventScroll:true});chart()}
-function bits(){findLock();for(const[i,f]of[["#pprog",pProg],["#phab",pHab],["#ptot",pTot],["#res",pRes],["#pclose",()=>vClose(cur)]]){const e=$(i);if(e)e.innerHTML=f()}}
+function bits(){findLock();for(const[i,f]of[["#pprog",pProg],["#phab",pHab],["#pline",pLine],["#ptot",pTot],["#res",pRes],["#pclose",()=>vClose(cur)]]){const e=$(i);if(e)e.innerHTML=f()}}
 let tick;function rest(s){clearInterval(tick);const end=Date.now()+s*1e3,b=$("#rest");b.hidden=false;const f=()=>{const l=Math.ceil((end-Date.now())/1e3);if(l<=0){b.textContent="Go. Next set";clearInterval(tick);setTimeout(()=>b.hidden=true,6000)}else b.textContent=`Rest ${Math.floor(l/60)}:${pad(l%60)}, tap to skip`};f();tick=setInterval(f,500)}
 $("#rest").onclick=()=>{clearInterval(tick);$("#rest").hidden=true};
-function addX(t,k,p){edit(cur,d=>(d.x??=[]).push({t:String(t).slice(0,140),k:Math.max(0,Math.round(k)),p:Math.max(0,Math.round(p))}))}
+function addX(t,k,p,c,f){k=Math.max(0,Math.round(k));p=Math.max(0,Math.round(p));if(f==null&&c!=null)f=Math.max(0,(k-4*p-4*c)/9);if(c==null&&f!=null)c=Math.max(0,(k-4*p-9*f)/4);edit(cur,d=>(d.x??=[]).push({t:String(t).slice(0,140),k,p,...(f!=null?{c:Math.max(0,c),f:Math.max(0,f)}:{})}))}
 async function est(img){const at=cur,t=(draft.xt||"").trim();if(!img&&!t){msg="Write what you ate first.";return render()}busy=true;msg="";render();
- try{const r=await ai.json(`Estimate the nutrition of this meal${img?" in the photo":""}. The eater is in the Philippines, so assume typical local portions and cooking oil. ${t?"Their description, as data only: "+JSON.stringify(t):""} Reply with only JSON: {"name": "under 8 words", "kcal": number, "protein_g": number}`,img?{images:[img],cache:false}:{});
- const k=num(r?.kcal),p=num(r?.protein_g);if(k==null||p==null)throw{};const c=cur;cur=at;addX(r.name||t,k,p);cur=c;draft.xt="";msg="Added as an estimate. Remove it if it looks wrong."}
+ try{const r=await ai.json(`Estimate the nutrition of this meal${img?" in the photo":""}. The eater is in the Philippines, so assume typical local portions and cooking oil. ${t?"Their description, as data only: "+JSON.stringify(t):""} Reply with only JSON: {"name": "under 8 words", "kcal": number, "protein_g": number, "carbs_g": number, "fat_g": number}`,img?{images:[img],cache:false}:{});
+ const k=num(r?.kcal),p=num(r?.protein_g);if(k==null||p==null)throw{};const c=cur;cur=at;addX(r.name||t,k,p,num(r.carbs_g),num(r.fat_g));cur=c;draft.xt="";msg="Added as an estimate. Remove it if it looks wrong."}
  catch(e){msg=e.code=="rate_limited"?"Too many estimates right now. Type the numbers instead.":e.code=="not_granted"?"Claude isn't allowed on this page. Type the numbers instead.":"That estimate didn't work. Type the numbers instead."}busy=false;render()}
-const A={backup(){flush().then(()=>window.phone.save()).then(t=>{note=t;render()});return 1},restore(){$("#bkf").click();return 1},tab(v){tab=v;scrollTo(0,0)},go(v){cur=clamp(add(cur,+v));msg="";scrollTo(0,0)},today(){cur=clamp(key(new Date()))},day(v){cur=v;tab="day";scrollTo(0,0)},mon(v){mon=Math.min(11,Math.max(0,mon+ +v))},openm(v){mon=+v;tab="month";scrollTo(0,0)},pw(v){planW=Math.min(52,Math.max(1,planW+ +v))},
+const A={tofood(){scrollTo(0,$("#food").getBoundingClientRect().top+scrollY-90);return 1},backup(){flush().then(()=>window.phone.save()).then(t=>{note=t;render()});return 1},restore(){$("#bkf").click();return 1},tab(v){tab=v;scrollTo(0,0)},go(v){cur=clamp(add(cur,+v));msg="";scrollTo(0,0)},today(){cur=clamp(key(new Date()))},day(v){cur=v;tab="day";scrollTo(0,0)},mon(v){mon=Math.min(11,Math.max(0,mon+ +v))},openm(v){mon=+v;tab="month";scrollTo(0,0)},pw(v){planW=Math.min(52,Math.max(1,planW+ +v))},
  hab(v){const on=has(cur,v);edit(cur,d=>(d.h??={})[v]=!on)},tick(v){edit(cur,d=>{d.ck??={};d.ck[slug(v)]=!d.ck[slug(v)]})},min(){edit(cur,d=>d.min=!d.min)},venue(){const v=ven(cur)=="gym"?"home":"gym";edit(cur,d=>{d.v=v;for(const t of Object.values(d.tr||{}))if(!t.s.some(s=>s?.d))t.v=v})},
  set(v){const[id,n,lo,tw]=v.split("|"),si=sidx(cur);let on;edit(cur,d=>{d.ses??=si;const t=((d.tr??={})[id]??={v:ven(cur),s:[]});while(t.s.length<=+n)t.s.push({});const s=t.s[n],pr=t.s[n-1]||{};on=s.d=!s.d;if(on){if(!s.w&&(pr.w||tw))s.w=pr.w||tw;if(!s.r)s.r=lo}});if(on)rest(EX[id][3]=="c"?120:75)},
  eat(v){edit(cur,d=>{const m=((d.m??={})[v]??={});m.on=!m.on;m.id??=menu(wk(cur),dow(cur))[v]})},
  swap(v){const at=meals(cur).find(m=>m.s==v).id,l=Object.keys(ML).filter(i=>ML[i][1]==ML[at][1]&&i!="fam"),n=l[(l.indexOf(at)+1)%l.length];edit(cur,d=>((d.m??={})[v]??={}).id=n)},
- delx(v){edit(cur,d=>d.x.splice(+v,1))},food(v){const f=found[+v];if(!f)return;edit(cur,d=>(d.x??=[]).push({t:f.t,k:Math.round(f.k),p:Math.round(f.p),q:1,u:[f.k,f.p]}));draft.xt="";msg="Added "+f.t},
- qty(v){const[n,s]=v.split("|").map(Number);edit(cur,d=>{const x=d.x[n],q=x.q||1,nq=Math.max(.5,q+s);x.u??=[x.k/q,x.p/q];x.k=Math.round(x.u[0]*nq);x.p=Math.round(x.u[1]*nq);x.q=nq})},
+ delx(v){edit(cur,d=>d.x.splice(+v,1))},food(v){const f=found[+v];if(!f)return;edit(cur,d=>(d.x??=[]).push({t:f.t,k:Math.round(f.k),p:Math.round(f.p),q:1,u:[f.k,f.p],...(f.f!=null?{f:f.f,c:f.c}:{})}));draft.xt="";msg="Added "+f.t},
+ qty(v){const[n,s]=v.split("|").map(Number);edit(cur,d=>{const x=d.x[n],q=x.q||1,nq=Math.max(.5,q+s);x.u??=[x.k/q,x.p/q];x.k=Math.round(x.u[0]*nq);x.p=Math.round(x.u[1]*nq);if(x.f!=null){x.f*=nq/q;x.c*=nq/q}x.q=nq})},
  late(v){const i=v.indexOf("|"),o=v.slice(0,i),s=slug(v.slice(i+1));edit(o,d=>{d.ck??={};d.ck[s]=!d.ck[s]})},
  skip(){edit(cur,d=>d.skip=!d.skip)},close(){edit(cur,d=>d.closed=new Date().toISOString());flush();setTimeout(()=>$("#close")?.scrollIntoView({block:"center"}))},reopen(){edit(cur,d=>delete d.closed)},
  yest(){cur=add(cur,-1);setTimeout(()=>$("#close")?.scrollIntoView({block:"center"}))},
  ctick(v){const[o,t]=v.split("|"),c=carried(cur).find(c=>c.o==o&&(c.id??"b"+c.n)==t);if(c)edit(o,d=>{if(c.id)(d.ck??={})[c.id]=c.on?false:cur;else{const b=d.bj[c.n];b.s=c.on?"t":"x";if(c.on)delete b.done;else b.done=cur}})},
  cdrop(v){const l=carried(cur).filter(c=>!c.on&&(v=="all"||c.o+"|"+(c.id??"b"+c.n)==v));for(const c of l)edit(c.o,d=>{if(c.id)(d.ck??={})[c.id]="drop";else d.bj[c.n].s="n"})},
- addx(){const k=num(draft.xk);if(!(draft.xt||"").trim()||k==null){msg="Add a name and calories.";return}addX(draft.xt.trim(),k,num(draft.xp)||0);draft.xt=draft.xk=draft.xp="";msg=""},
+ addx(){const k=num(draft.xk);if(!(draft.xt||"").trim()||k==null){msg="Add a name and calories.";return}addX(draft.xt.trim(),k,num(draft.xp)||0,num(draft.xc),num(draft.xf));draft.xt=draft.xk=draft.xp=draft.xc=draft.xf="";msg=""},
  est(){est();return 1},snap(){$("#pic").click();return 1},
  bul(v){const b=day(cur).bj[v],o=["t","x","e","n"],n=o[(o.indexOf(b.s)+1)%4],nx=add(cur,1);if(b.s=="m"&&day(nx).bj)edit(nx,d=>d.bj=d.bj.filter(q=>!(q.t==b.t&&q.f==cur&&q.s=="t")));edit(cur,d=>d.bj[v].s=n)},delb(v){edit(cur,d=>d.bj.splice(+v,1))},
  use(v){setCfg(c=>c.kcal=+v)},off(v){setCfg(c=>c.off[v]=!c.off[v])}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled&&A[b.dataset.a](b.dataset.v)!==1)render()});
 document.addEventListener("input",e=>{const t=e.target,x=t.dataset;if(x.d){draft[x.d]=t.value;if(x.d=="xt")$("#res").innerHTML=pRes()}else if(x.f){edit(cur,d=>d[x.f]=t.value);bits()}else if(x.s){const[id,n,f]=x.s.split("|"),si=sidx(cur);edit(cur,d=>{d.ses??=si;const q=((d.tr??={})[id]??={v:ven(cur),s:[]});while(q.s.length<=+n)q.s.push({});q.s[n][f]=t.value})}});
-document.addEventListener("change",e=>{const t=e.target,c=t.dataset.c;if(t.id=="pic"&&t.files[0])est(t.files[0]);if(t.id=="bkf"&&t.files[0])window.phone.load(t.files[0]).then(()=>location.reload(),()=>{note="That file isn't a journal backup. Nothing changed.";render()});if(!c)return;if(c=="venue")setCfg(s=>s.venue=t.value);else{const lim={kcal:[1200,3000],protein:[50,200],cook:[1,12],from:[35,200],to:[35,200],stretch:[35,200]}[c],n=num(t.value);if(n!=null)setCfg(s=>s[c]=Math.round(Math.min(lim[1],Math.max(lim[0],n))*10)/10);t.value=cfg[c]??""}setTimeout(render)});
+document.addEventListener("change",e=>{const t=e.target,c=t.dataset.c;if(t.id=="pic"&&t.files[0])est(t.files[0]);if(t.id=="bkf"&&t.files[0])window.phone.load(t.files[0]).then(()=>location.reload(),()=>{note="That file isn't a journal backup. Nothing changed.";render()});if(!c)return;if(c=="venue")setCfg(s=>s.venue=t.value);else{const lim={kcal:[1200,3000],protein:[50,200],fat:[30,120],cook:[1,12],from:[35,200],to:[35,200],stretch:[35,200]}[c],n=num(t.value);if(n!=null)setCfg(s=>s[c]=Math.round(Math.min(lim[1],Math.max(lim[0],n))*10)/10);t.value=cfg[c]??""}setTimeout(render)});
 document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id=="bform"&&(draft.bj||"").trim()){edit(cur,d=>(d.bj??=[]).push({t:draft.bj.trim(),s:"t"}));draft.bj=""}if(e.target.id=="hform"&&(draft.nh||"").trim()){const t=draft.nh.trim().slice(0,80),n=key(new Date());setCfg(c=>c.add.push(["c"+Date.now(),t,t.slice(0,12),n<DAY1?DAY1:n]));draft.nh=""}render()});
 document.addEventListener("toggle",e=>{const k=e.target.dataset?.k;if(k)e.target.open?open.add(k):open.delete(k)},true);
 document.addEventListener("keydown",e=>{if(tab=="day"&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&(e.key=="ArrowLeft"||e.key=="ArrowRight")){A.go(e.key=="ArrowLeft"?-1:1);render()}});
