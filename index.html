@@ -129,31 +129,37 @@ spl:["Side plank, seconds per side","Side plank, seconds per side","Top hip stay
 pal:["Pallof press","Banded Pallof press","Reps are per side. Don't let the cable twist you.","d"],
 knee:["Hanging knee raise","Lying reverse crunch","Curl your hips up. No swinging.","b"],
 ccr:["Cable crunch","Dumbbell crunch","Ribs to hips, hips stay still.","d"],
+bdg:["Bird dog","Bird dog","Reps are per side. Breathe into your ribs, then exhale as you reach. Hips stay level enough to balance a cup.","b"],
+bdr:["Bird dog row on a bench","Bird dog row, hand on a sofa","Reps are per side. Reach the opposite leg back, exhale, row to your hip. Start very light. No twisting.","d"],
+rlr:["Reverse lunge with rotation","Reverse lunge with rotation","Reps are per leg. Light weight at your chest. Lunge, get steady, then turn your ribs over the front leg, not your knee.","d"],
+spr:["Side plank reach-through","Side plank reach-through","Reps are per side. Exhale as you thread your arm under. Bottom knee down if your hips drop.","b"],
+cop:["Copenhagen plank, knee on bench, seconds per side","Copenhagen plank, knee on sofa, seconds per side","Top knee on the bench, lift your hips. Trains inner thigh and side core. Stop if your groin or pubic bone hurts.","s"],
+mch:["Banded march, lying down","Banded march, lying down","Reps are per side. Loop band around your feet, lower back heavy on the floor, exhale as one knee drives in.","b"],
 swg:["Kettlebell swing","Dumbbell swing","Hinge, don't squat. Snap the hips.","d"]};
 // 7 phases. s: [Lower A, Upper A, Lower B, Upper B] as "id sets reps"
 const PH=[
 {n:"Foundation",a:1,b:8,steps:7000,why:"Learn the movements, rebuild the habit, wake up your glutes and core. Leave 3 reps in the tank.",fin:"Finisher: 10 minutes brisk incline walk",s:[
-"gsq 3 10-12,rdl 3 10-12,lpr 3 12-15,lcu 3 12-15,calf 3 12-15,plk 3 20-45",
+"gsq 3 10-12,rdl 3 10-12,lpr 3 12-15,lcu 3 12-15,calf 3 12-15,bdg 3 8-10",
 "idb 3 10-12,pull 3 10-12,row 3 10-12,lat 3 12-15,tri 2 12-15,bug 3 8-10",
 "hip 3 10-12,rlu 3 8-10,bex 3 10-15,abd 3 15-20,calf 2 12-15,spl 3 15-30",
 "ohp 3 10-12,crow 3 10-12,pu 3 6-12,face 3 12-15,cur 2 12-15,pal 3 10-12"]},
 {n:"Build",a:9,b:16,steps:8000,why:"Heavier and harder. You own the technique now, so the weights climb. Leave 2 reps in the tank.",fin:"Finisher: 12 minutes incline walk",s:[
 "bsq 4 8-10,rdl 3 8-10,bss 3 8-10,lex 3 12-15,calf 3 12-15,plk 3 30-60",
-"idb 4 8-10,pull 4 8-10,row 3 8-12,lat 3 12-15,tri 3 10-12,bug 3 10-12",
-"hip 4 8-10,brd 3 8-10,stp 3 8-10,abd 3 15-20,lcu 3 10-12,spl 3 20-40",
+"idb 4 8-10,pull 4 8-10,row 3 8-12,lat 3 12-15,tri 3 10-12,bdr 3 8-10",
+"hip 4 8-10,brd 3 8-10,rlr 3 8-10,abd 3 15-20,lcu 3 10-12,spr 3 8-10",
 "ohp 4 8-10,crow 3 8-10,pu 3 8-15,face 3 12-15,cur 3 10-12,pal 3 10-12"]},
 {n:"Strength",a:17,b:24,steps:9000,why:"Low reps, big weights, long rests of 2 to 3 minutes on the first two lifts. This protects your muscle while fat comes off.",fin:"Finisher: 5 rounds of 15 swings, 45 seconds rest",s:[
 "bsq 4 5-7,brd 3 6-8,lpr 3 8-10,lcu 3 8-12,calf 3 10-12,ccr 3 10-12",
 "bp 4 5-7,apu 4 5-8,row 3 8-10,lat 4 10-15,tri 3 8-12,plk 3 40-60",
-"dl 4 4-6,hip 4 6-8,rlu 3 8-10,abd 3 15-20,knee 3 8-12",
+"dl 4 4-6,hip 4 6-8,rlu 3 8-10,abd 3 15-20,mch 3 8-12",
 "bohp 4 5-7,crow 4 6-8,idb 3 8-10,rfly 3 12-15,cur 3 8-12,pal 3 10-12"]},
 {n:"Shape",a:25,b:32,steps:9000,why:"More volume where you want shape: glutes, hamstrings, shoulders, back. Rest 60 to 90 seconds.",fin:"Finisher: 5 rounds of 20 swings, 40 seconds rest",s:[
 "bsq 4 8-10,bss 3 10-12,lex 3 12-15,lcu 3 10-12,calf 4 12-15,ccr 3 12-15",
 "idb 4 8-12,pull 4 8-12,row 3 10-12,lat 4 12-20,tri 3 12-15,cur 3 12-15",
 "hip 4 8-12,brd 4 8-10,wlk 3 10-12,kick 3 12-15,abd 3 15-25,knee 3 10-15",
-"ohp 4 8-12,apu 3 6-10,crow 3 10-12,rfly 4 12-15,pu 3 10-20,spl 3 30-45"]},
+"ohp 4 8-12,apu 3 6-10,crow 3 10-12,rfly 4 12-15,pu 3 10-20,cop 3 10-20"]},
 {n:"Refine",a:33,b:40,steps:10000,why:"Leaner now, so recovery matters more. Hold every kilo you can lift and polish the weak spots.",fin:"Finisher: 6 rounds of 20 swings, 40 seconds rest",s:[
-"bsq 4 6-8,rdl 3 8-10,bss 3 8-12,lex 3 12-15,calf 3 12-15,plk 3 45-75",
+"bsq 4 6-8,rdl 3 8-10,bss 3 8-12,lex 3 12-15,calf 3 12-15,cop 3 15-30",
 "bp 3 6-8,apu 4 6-10,row 3 8-12,lat 4 12-20,tri 3 10-15,ccr 3 12-15",
 "hip 4 6-10,slh 3 8-12,stp 3 8-12,lcu 3 10-12,abd 3 15-25,knee 3 10-15",
 "bohp 3 6-8,crow 4 8-10,idb 3 8-12,rfly 3 12-15,cur 3 10-12,pal 3 12-15"]},
@@ -161,7 +167,7 @@ const PH=[
 "bsq 3 5-8,brd 3 6-10,bss 3 8-10,lcu 3 10-12,calf 3 12-15,knee 3 10-15",
 "idb 3 6-10,apu 3 6-10,row 3 8-12,lat 4 12-20,tri 2 10-15,plk 3 45-75",
 "hip 4 6-10,dl 3 4-6,rlu 3 8-10,kick 3 12-15,abd 3 15-25,ccr 3 12-15",
-"ohp 3 6-10,crow 3 8-10,pu 3 10-20,rfly 3 12-15,cur 2 10-15,spl 3 30-60"]},
+"ohp 3 6-10,crow 3 8-10,pu 3 10-20,rfly 3 12-15,cur 2 10-15,spr 3 10-15"]},
 {n:"Hold",a:49,b:52,steps:10000,why:"December. Eat at maintenance, enjoy the parties, keep lifting. Learning to stay here is part of the plan.",fin:"Finisher: skip it, or walk with the family",s:[
 "bsq 3 6-10,rdl 3 8-10,rlu 2 8-10,calf 2 12-15,plk 2 45-60",
 "idb 3 8-10,pull 3 8-10,lat 3 12-15,tri 2 12-15,bug 2 10-12",
@@ -170,7 +176,7 @@ const PH=[
 const SES=["Lower A, quads","Upper A, back and shoulders","Lower B, glutes and hamstrings","Upper B, shoulders and core"];
 // dow (Mon=0) -> session index
 const DOWS={0:0,1:1,3:2,4:3};
-const REST={2:["Walk and mobility",["30 minute walk outside, easy pace","Hip flexor stretch, 60 seconds each side","Thoracic rotations, 10 each side","Deep squat hold, 60 seconds total"]],
+const REST={2:["Walk and mobility",["30 minute walk outside, easy pace","360 breathing: 10 slow breaths into your ribs, sides and back","Dead bug then bird dog, 2 rounds of 8 each side","Hip flexor stretch, 60 seconds each side","Thoracic rotations, 10 each side","Deep squat hold, 60 seconds total"]],
 5:["Family active day",["45 minutes moving with the kids: park, swim, bike, long walk"]],
 6:["Rest and prep",["Easy 20 minute walk","10 minutes of stretching while the food cooks"]]};
 // habits: id,label,short,starts,note
@@ -299,7 +305,7 @@ function pHab(){const k=cur,d=day(k);if(k<DAY1)return"";const l=habits(k).filter
 function pTot(){const e=eaten(cur),t=kcalT(cur);return`<div class="tot"><span><strong>${Math.round(e.c)}</strong>of ${t} kcal</span><span><strong>${Math.round(e.p)} g</strong>of ${cfg.protein} g protein</span></div>`}
 function vDay(){const k=cur,d=day(k),w=wk(k),p=w?ph(w):null,s=session(k),i=dow(k),today=key(new Date());
  let work="";
- if(k>=DAY1&&s){work=`<section><h3><span class="hl">${s.name}</span></h3><div class="row"><span class="soft sm">Warm up 5 minutes, then one light set of each big lift.</span><button class="mini" id="venue" data-a="venue">At ${ven(k)=="gym"?"the gym":"home"}, switch</button></div>`+
+ if(k>=DAY1&&s){work=`<section><h3><span class="hl">${s.name}</span></h3><div class="row"><span class="soft sm">Start with 5 slow 360 breaths: fill your ribs, sides and back, then exhale fully. Warm up 5 minutes, then one light set of each big lift. Exhale on the hard part of every rep.</span><button class="mini" id="venue" data-a="venue">At ${ven(k)=="gym"?"the gym":"home"}, switch</button></div>`+
  exs(k).map(e=>{const x=EX[e.id],t=target(k,e),h=ven(k)=="home"?1:0,log=d.tr?.[e.id]?.s||[];
  return`<div class="ex"><h4>${x[h]}</h4><div class="sm">${e.s} sets of ${e.lo} to ${e.hi}${x[3]=="s"?" seconds":""}</div><div class="sm soft">${esc(t.t)}</div><details data-k="${e.id}" ${open.has(e.id)?"open":""}><summary>How to do it</summary><p class="sm" style="margin:0 0 6px">${x[2]}</p></details>`+
  Array.from({length:Math.max(e.s,log.length)},(_,n)=>{const q=log[n]||{},prev=log[n-1]||{};return`<div class="set"><span class="soft sm">Set ${n+1}</span><input id="w_${e.id}_${n}" data-s="${e.id}|${n}|w" inputmode="decimal" autocomplete="off" aria-label="${x[h]} set ${n+1} kilograms" value="${esc(q.w)}" placeholder="${esc(prev.w||t.w||"kg")}"><input id="r_${e.id}_${n}" data-s="${e.id}|${n}|r" inputmode="numeric" autocomplete="off" aria-label="${x[h]} set ${n+1} ${x[3]=="s"?"seconds":"reps"}" value="${esc(q.r)}" placeholder="${x[3]=="s"?"sec":"reps"} ${e.lo}"><button id="t_${e.id}_${n}" data-a="set" data-v="${e.id}|${n}|${e.lo}|${esc(t.w)}" aria-label="Set ${n+1} done" aria-pressed="${!!q.d}">${q.d?"×":""}</button></div>`}).join("")+`</div>`}).join("")+(d.min||deload(w)?"":ck("tick",s.fin,d.ck?.[slug(s.fin)],s.fin))+`</section>`}
