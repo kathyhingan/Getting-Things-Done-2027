@@ -63,6 +63,9 @@ table{border-collapse:collapse;width:100%}td,th{padding:6px 4px;text-align:left;
 .note{background:var(--hl);padding:10px 14px;border-radius:4px}
 svg{display:block;width:100%}svg text{font:13px "Shantell Sans",sans-serif;fill:var(--soft)}
 .row button,form button{flex:none}#venue{margin-bottom:10px}.year button{display:flex;flex-direction:column;align-items:stretch}.grid td{vertical-align:middle}.cols{row-gap:0}
+.food{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--dot);border-radius:0;padding:8px 2px}.food span:last-child{flex:none}
+.fx{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--dot);padding:8px 0}.fx .row{flex-wrap:nowrap}.fx button{padding:0;width:44px;font-size:20px}
+.closed{border:2px solid var(--p3);border-radius:10px;padding:16px;background:var(--field)}.closed p{margin:8px 0 12px}.big{width:100%;background:var(--p3);color:var(--bg);border-color:var(--p3);font-weight:700}
 .scroll{overflow-x:auto}
 @media(max-width:420px){nav button{padding:4px 2px;font-size:15px}.dayhead h2{font-size:32px}}
 </style></head><body>
@@ -235,6 +238,161 @@ const MENU=[
 {b:["b2","b4"],l:["m9","m5"],d:["m2","m4","m2","m6","m4","m6","m12"],s:["s2","s1"]},
 {b:["b3","b1"],l:["m10","m1"],d:["m6","m3","m6","m9","m3","m9","m5"],s:["s1","s4"]},
 {b:["b4","b2"],l:["m11","m7"],d:["m12","m10","m12","m8","m10","m8","m4"],s:["s3","s1"]}];
+// quick-add foods: name, portion|kcal|protein g. Home-cooked estimates.
+const FOODS=`White rice, 1/2 cup cooked|100|2
+White rice, 1 cup cooked|205|4
+Brown rice, 1 cup cooked|215|5
+Garlic fried rice (sinangag), 1 cup|270|5
+Lugaw, plain, 1 bowl|150|3
+Arroz caldo with chicken, 1 bowl|280|15
+Champorado, 1 bowl|290|6
+Oatmeal, 40 g dry|150|5
+Pandesal, 1 small|100|3
+Loaf bread, 1 slice|75|3
+Whole wheat bread, 1 slice|80|4
+Kamote, boiled, 100 g|85|2
+Saging na saba, boiled, 1 piece|110|1
+Corn on the cob, 1 piece|110|4
+Potato, boiled, 100 g|87|2
+Pancit canton, home style, 1 cup|320|11
+Pancit bihon, 1 cup|280|9
+Instant pancit canton, 1 pack|290|6
+Instant noodle soup, 1 pack|250|5
+Palabok, 1 plate|450|16
+Spaghetti, Filipino style, 1 cup|350|11
+Pasta with tomato sauce, 1 cup|270|9
+Egg, boiled, 1 large|75|6
+Egg, fried, 1 large|95|6
+Scrambled eggs, 2 eggs|200|13
+Egg whites, 100 g|52|11
+Chicken breast, grilled, 100 g cooked|165|31
+Chicken thigh, skinless, 100 g cooked|180|25
+Fried chicken, 1 thigh with skin|280|22
+Fried chicken, 1 drumstick|170|14
+Chicken inasal, leg part|330|32
+Lechon manok, 1/4 chicken|400|38
+Chicken adobo, 1 cup|330|28
+Pork adobo, 1 cup|450|25
+Chicken tinola, 1 bowl|230|25
+Sinigang na baboy, 1 bowl|330|20
+Sinigang na hipon, 1 bowl|170|24
+Bulalo, 1 bowl|400|30
+Nilagang baka, 1 bowl|320|26
+Kare-kare, 1 cup|430|24
+Beef caldereta, 1 cup|390|25
+Menudo, 1 cup|350|20
+Giniling, 1 cup|340|22
+Bistek tagalog, 1 cup|330|28
+Dinuguan, 1 cup|330|24
+Laing, 1/2 cup|230|6
+Bicol express, 1/2 cup|330|13
+Sisig, pork, 1/2 cup|330|18
+Lechon kawali, 100 g|430|20
+Liempo, grilled, 100 g|400|20
+Pork chop, fried, 1 piece|300|24
+Pork tenderloin, 100 g cooked|145|26
+Pork barbecue, 1 stick|140|9
+Isaw, 1 stick|80|6
+Tocino, 100 g|280|16
+Longganisa, 1 piece|140|6
+Tapa, 100 g cooked|230|26
+Hotdog, 1 regular|150|5
+Spam or luncheon meat, 2 slices|180|7
+Bacon, 2 strips|90|6
+Corned beef, canned, 1/2 cup|210|17
+Beef steak, lean, 100 g cooked|200|29
+Burger patty, 100 g cooked|250|25
+Bangus, grilled, 100 g|180|25
+Bangus, fried, 100 g|240|24
+Tilapia, grilled, 100 g|128|26
+Tilapia, fried, 1 medium|230|27
+Galunggong, fried, 1 piece|130|14
+Tuna, grilled, 100 g|140|29
+Canned tuna in water, 1 small can|90|20
+Canned tuna in oil, 1 small can|190|20
+Sardines in tomato sauce, 1 small can|180|17
+Salmon, 100 g cooked|206|22
+Shrimp, 100 g cooked|100|24
+Squid, grilled, 100 g|120|20
+Tuyo, 2 pieces|60|10
+Tofu, firm, 100 g|140|15
+Tokwa't baboy, 1/2 cup|280|18
+Monggo, 1 cup|230|14
+Pinakbet, 1 cup|140|6
+Chopsuey, 1 cup|150|9
+Ginisang gulay, 1 cup|120|4
+Kangkong adobo, 1 cup|90|4
+Ensaladang talong, 1 cup|70|2
+Tortang talong, 1 piece|210|9
+Green salad, no dressing, 1 bowl|35|2
+Salad dressing, creamy, 1 tbsp|75|0
+Atchara, 2 tbsp|30|0
+Lumpiang shanghai, 1 piece|55|2
+Lumpiang gulay, fried, 1 piece|180|4
+Siomai, pork, 1 piece|50|3
+Siopao, asado, 1 piece|280|10
+Chicken nuggets, 1 piece|48|2
+French fries, medium|330|4
+Cheeseburger, regular|300|15
+Pizza, 1 slice|280|12
+Chicken sandwich|400|22
+Shawarma wrap|450|22
+Pho or noodle soup with beef, 1 bowl|420|27
+Sushi roll, 6 pieces|270|9
+Kwek-kwek, 3 pieces|200|9
+Fish balls, 10 pieces|170|7
+Banana cue, 1 stick|220|2
+Turon, 1 piece|200|2
+Bibingka, 1 piece|330|7
+Puto, 1 piece|70|1
+Biko, 1 small slice|220|3
+Leche flan, 1 slice|230|6
+Halo-halo, 1 cup|400|7
+Ice cream, 1/2 cup|140|2
+Fruit salad with cream, 1/2 cup|220|2
+Cake with icing, 1 slice|370|4
+Doughnut, glazed|250|3
+Ensaymada, 1 piece|300|6
+Chocolate, 1 small bar 40 g|215|3
+Cookies, 2 pieces|150|2
+Potato chips, 1 small bag 30 g|160|2
+Chicharon, 20 g|110|12
+Peanuts, 30 g|175|7
+Almonds, 30 g|175|6
+Peanut butter, 1 tbsp|95|4
+Cheese, 1 slice|65|4
+Butter, 1 tsp|35|0
+Cooking oil, 1 tbsp|120|0
+Mayonnaise, 1 tbsp|95|0
+Sugar, 1 tsp|16|0
+Banana, 1 medium|105|1
+Banana, 1 lakatan|75|1
+Mango, 1 whole|200|3
+Mango, 1 cheek|75|1
+Apple, 1 medium|95|0
+Orange, 1 medium|62|1
+Papaya, 1 cup|62|1
+Pineapple, 1 cup|82|1
+Watermelon, 1 cup|46|1
+Grapes, 1 cup|104|1
+Avocado, 1/2|160|2
+Greek yogurt, nonfat, 150 g|90|15
+Yogurt, sweetened, 1 cup|180|6
+Whole milk, 1 cup|150|8
+Low-fat milk, 1 cup|105|8
+Soy milk, unsweetened, 1 cup|80|7
+Whey protein, 1 scoop 30 g|120|24
+Protein bar, 1 bar|210|20
+Taho, 1 cup|190|7
+Black coffee|3|0
+3-in-1 coffee, 1 sachet|90|1
+Latte, whole milk, 12 oz|180|10
+Iced latte, sweetened, 16 oz|260|8
+Milk tea with pearls, medium|400|4
+Soft drink, 1 can|140|0
+Juice drink, 1 glass|120|0
+Beer, 1 bottle 330 ml|145|1
+Red wine, 1 glass|125|0`.split("\n").map(l=>{const[t,k,p]=l.split("|");return{t,k:+k,p:+p}});
 // ---------- APP ----------
 const $=q=>document.querySelector(q),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const pad=n=>String(n).padStart(2,"0"),key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),D=k=>{const[a,b,c]=k.split("-");return new Date(+a,b-1,+c,12)};
@@ -265,8 +423,17 @@ const stepsN=k=>num(String(day(k).steps??"").replace(/[ ,]/g,""))||0;
 // one 10,000 day locks 10,000 in for every later day
 const stepsT=k=>k>lock?1e4:k<W1?6000:ph(wk(k)).steps;
 const kcalT=k=>cfg.kcal+(deload(wk(k))||wk(k)>=49?300:0);
-function session(k){const w=wk(k),i=DOWS[dow(k)];if(!w||i==null)return null;const p=ph(w);
- return{name:SES[i],fin:p.fin,list:p.s[i].split(",").map(x=>{let[id,s,r]=x.split(" ");s=+s;if(deload(w)||w<=2)s=Math.min(s,2);const[lo,hi]=r.split("-").map(Number);return{id,s,lo,hi}})}}
+const over=k=>k<key(new Date())||!!day(k).closed;
+const trained=k=>{const d=day(k);return Object.values(d.tr||{}).some(t=>t.s.some(s=>s?.d))||(!!d.h?.move&&!d.min&&!d.skip)};
+// Lays out one week. A missed session slides to the next free day, in order. Sunday stays free.
+function sched(w){const m=add(W1,(w-1)*7),out={};let p=[0,1,2,3];for(let i=0;i<7;i++){const k=add(m,i),d=day(k);let n=null;
+ if(d.ses!=null)n=d.ses;else if(p.length&&i<6&&(i in DOWS||p.length>Object.keys(DOWS).filter(j=>+j>i).length))n=p[0];
+ out[k]=d.skip&&!trained(k)?null:n;if(trained(k)||!(over(k)||d.skip))p=p.filter(x=>x!==n)}
+ out.left=p;return out}
+const sidx=k=>wk(k)?sched(wk(k))[k]??null:null;
+function sess(w,i){const p=ph(w);
+ return{i,name:SES[i],fin:p.fin,list:p.s[i].split(",").map(x=>{let[id,s,r]=x.split(" ");s=+s;if(deload(w)||w<=2)s=Math.min(s,2);const[lo,hi]=r.split("-").map(Number);return{id,s,lo,hi}})}}
+function session(k){const i=sidx(k);return i==null?null:sess(wk(k),i)}
 ML.fam=["Family lunch: one plate, protein first","m",550,30,{}];
 function menu(w,i){const m=MENU[(w+3)%4];return{b:m.b[i%2],l:i==6?"fam":m.l[i<3?0:1],s:m.s[i%2],d:m.d[i]}}
 const SL={b:"Breakfast",l:"Lunch",s:"Snack",d:"Dinner"};
@@ -281,7 +448,8 @@ const ven=k=>day(k).v||cfg.venue;
 function last(k,id){const v=ven(k);for(const d of Object.keys(days).filter(x=>x<k).sort().reverse()){const t=days[d].tr?.[id];if(t&&(t.v||"gym")==v){const s=t.s.filter(x=>x?.d);if(s.length)return{d,s}}}}
 function target(k,e){const l=last(k,e.id),kind=EX[e.id][3];if(!l)return{w:"",t:kind=="s"||kind=="b"?"First time. Stop with 2 or 3 left in you.":"First time. Pick a weight you could lift 3 more times at the end of the set."};
  const ws=l.s.map(s=>num(s.w)||0),w=Math.max(...ws),was=l.s.map(s=>(num(s.w)?num(s.w)+"×":"")+s.r).join(", ");let nw=w,t;
- if(deload(wk(k))){nw=Math.round(w*.9*2)/2;t=w?"Deload: go light, "+nw+" kg":"Deload: easy effort"}
+ const gap=diff(l.d,k);if(gap>14&&w&&!(e.id=="apu"&&ven(k)=="gym")){nw=Math.round(w*.9*2)/2;t=gap+" days off, so restart lighter: "+nw+" kg"}
+ else if(deload(wk(k))){nw=Math.round(w*.9*2)/2;t=w?"Deload: go light, "+nw+" kg":"Deload: easy effort"}
  else if(e.id=="apu"&&ven(k)=="gym"){const ok=l.s.every(s=>num(s.r)>=e.hi);nw=ok?Math.max(0,w-2.5):w;t=ok?"Earned it. Use less help: "+nw+" kg":"Same help, one more rep"}
  else if(l.s.length>=Math.min(2,e.s)&&l.s.every(s=>num(s.r)>=e.hi)){if(!w){t=kind=="s"?"Add 5 seconds":"Add reps or slow it down"}else{nw=w+(kind=="c"?2.5:1);t="Earned it. Go up to "+nw+" kg"}}
  else t=w?"Stay at "+w+" kg, add a rep":"Beat last time by one";
@@ -296,6 +464,26 @@ function tasks(k){if(RUN[k])return RUN[k];const w=wk(k),i=dow(k),a=[...(ONEOFF[k
  if(k.slice(8)=="01"&&k!=DAY1)a.push("Progress photos: front, side, back, same light");
  if(w&&i==0&&PH.some(p=>p.a==w))a.push("New phase starts today: "+ph(w).n+". Read it on the Plan page");
  if(i==0&&deload(w))a.push("Deload week: half the sets, lighter weights, 300 kcal more");return a}
+const NOROLL=/^(Enjoy the party|Start logging food|Take one call while|New phase starts|Deload week|30 minute New Year|Lay out training clothes|Fill a 1 litre)/;
+const canShow=k=>{const t=key(new Date());return k<=t||(k==add(t,1)&&over(t))};
+function carried(k){const out=[];if(!canShow(k))return out;for(let o=FIRST;o<k;o=add(o,1)){if(!over(o))continue;const d=day(o),old=diff(o,k);
+ for(const t of tasks(o)){if(NOROLL.test(t)||(old>6&&!RUN[o]&&!(ONEOFF[o]||[]).includes(t)))continue;const v=d.ck?.[slug(t)];if(v===true||v=="drop"||(v&&v<k))continue;out.push({o,t,id:slug(t),on:v==k})}
+ (d.bj||[]).forEach((b,n)=>{if(b.s=="t"||(b.s=="x"&&b.done&&b.done>=k))out.push({o,t:b.t,n,on:b.s=="x"&&b.done==k})})}
+ return out}
+const openItems=k=>tasks(k).filter(t=>!NOROLL.test(t)&&!day(k).ck?.[slug(t)]).length+(day(k).bj||[]).filter(b=>b.s=="t").length+carried(k).filter(c=>!c.on).length;
+// ----- food search -----
+let found=[];
+function usual(){const m={};for(const k of Object.keys(days).sort())for(const x of days[k].x||[]){const q=x.q||1,e=m[x.t.toLowerCase()]??={n:0};Object.assign(e,{t:x.t,k:x.u?.[0]??x.k/q,p:x.u?.[1]??x.p/q,n:e.n+1})}return Object.values(m).sort((a,b)=>b.n-a.n)}
+function pRes(){const q=(draft.xt||"").toLowerCase().trim(),mine=usual(),seen=new Set(mine.map(x=>x.t.toLowerCase())),w=q.split(/\s+/);
+ found=q?[...mine,...FOODS.filter(f=>!seen.has(f.t.toLowerCase()))].filter(f=>w.every(z=>f.t.toLowerCase().includes(z))).slice(0,8):mine.slice(0,6);
+ return(found.length?`<p class="sm soft" style="margin:8px 0 0">${q?"Tap to add":"Your usual foods"}</p>`+found.map((f,n)=>`<button class="food" id="fd_${n}" data-a="food" data-v="${n}"><span>${esc(f.t)}</span><span class="sm soft">${Math.round(f.k)} kcal, ${Math.round(f.p)} g</span></button>`).join(""):q?`<p class="sm" style="margin:8px 0 0">Not on the list. Add its numbers once below and it will show up here next time.</p>`:"")}
+// ----- closing the day -----
+function vClose(k){const d=day(k),e=eaten(k),n=openItems(k),s=session(k),nx=add(k,1);
+ if(d.closed){const l=exs(k),done=l.filter(x=>(d.tr?.[x.id]?.s||[]).some(q=>q?.d)).length;
+  return`<section id="close" class="closed"><h3>${fmt(k,{month:"long",day:"numeric"})} is complete</h3><p>${[k>=DAY1?Math.round(score(k)*100)+"% of habits":"",e.n?`${Math.round(e.c)} kcal and ${Math.round(e.p)} g protein`:"",s&&done?`${done} of ${l.length} lifts`:"",d.steps?esc(d.steps)+" steps":""].filter(Boolean).join(", ")||"Saved."}</p><p>${n?`${n} unfinished ${n==1?"task moves":"tasks move"} to the next day.`:"Nothing left over."}${s&&!trained(k)&&k>=W1?" Your workout moves to the next free day this week.":""}</p><div class="row">${nx<=LAST?`<button id="tom" data-a="go" data-v="1">See the next day</button>`:""}<button id="reopen" data-a="reopen">Reopen</button></div></section>`}
+ if(k>key(new Date()))return"";
+ const miss=[e.n?"":"food",d.steps?"":"steps",d.sleep?"":"sleep",(d.j||"").trim()?"":"tonight's question",s&&!trained(k)?"workout":""].filter(Boolean);
+ return`<section id="close" class="closed"><h3>Finish the day</h3><p>${miss.length?`Still blank: ${miss.join(", ")}. You can finish anyway.`:"Everything is filled in."}${n?` ${n} unfinished ${n==1?"task":"tasks"} will move to the next day.`:""}</p><button id="closeb" class="big" data-a="close">Complete ${fmt(k,{month:"long",day:"numeric"})}</button></section>`}
 // ----- pieces -----
 const ck=(act,arg,on,t,id)=>`<button class="ck" id="${id||act+"_"+slug(arg)}" data-a="${act}" data-v="${esc(arg)}" aria-pressed="${!!on}"><b aria-hidden="true">${on?"×":""}</b><span>${t}</span></button>`;
 const fld=(f,label,v,ph="",extra="")=>`<label for="f_${f}">${label}<input id="f_${f}" data-f="${f}" value="${esc(v)}" placeholder="${esc(ph)}" inputmode="decimal" autocomplete="off" ${extra}></label>`;
@@ -305,24 +493,26 @@ function pHab(){const k=cur,d=day(k);if(k<DAY1)return"";const l=habits(k).filter
 function pTot(){const e=eaten(cur),t=kcalT(cur);return`<div class="tot"><span><strong>${Math.round(e.c)}</strong>of ${t} kcal</span><span><strong>${Math.round(e.p)} g</strong>of ${cfg.protein} g protein</span></div>`}
 function vDay(){const k=cur,d=day(k),w=wk(k),p=w?ph(w):null,s=session(k),i=dow(k),today=key(new Date());
  let work="";
- if(k>=DAY1&&s){work=`<section><h3><span class="hl">${s.name}</span></h3><div class="row"><span class="soft sm">Start with 5 slow 360 breaths: fill your ribs, sides and back, then exhale fully. Warm up 5 minutes, then one light set of each big lift. Exhale on the hard part of every rep.</span><button class="mini" id="venue" data-a="venue">At ${ven(k)=="gym"?"the gym":"home"}, switch</button></div>`+
+ if(k>=DAY1&&s){work=`<section><h3><span class="hl">${s.name}</span></h3><div class="row"><span class="soft sm">Start with 5 slow 360 breaths: fill your ribs, sides and back, then exhale fully. Warm up 5 minutes, then one light set of each big lift. Exhale on the hard part of every rep.</span><button class="mini" id="venue" data-a="venue">At ${ven(k)=="gym"?"the gym":"home"}, switch</button>${trained(k)||d.closed?"":`<button class="mini" id="skip" data-a="skip">Can't train today</button>`}</div>${DOWS[i]!==s.i?`<p class="note sm">Planned for ${["Monday","Tuesday","Thursday","Friday"][s.i]}, moved here because the week shifted.</p>`:""}`+
  exs(k).map(e=>{const x=EX[e.id],t=target(k,e),h=ven(k)=="home"?1:0,log=d.tr?.[e.id]?.s||[];
  return`<div class="ex"><h4>${x[h]}</h4><div class="sm">${e.s} sets of ${e.lo} to ${e.hi}${x[3]=="s"?" seconds":""}</div><div class="sm soft">${esc(t.t)}</div><details data-k="${e.id}" ${open.has(e.id)?"open":""}><summary>How to do it</summary><p class="sm" style="margin:0 0 6px">${x[2]}</p></details>`+
  Array.from({length:Math.max(e.s,log.length)},(_,n)=>{const q=log[n]||{},prev=log[n-1]||{};return`<div class="set"><span class="soft sm">Set ${n+1}</span><input id="w_${e.id}_${n}" data-s="${e.id}|${n}|w" inputmode="decimal" autocomplete="off" aria-label="${x[h]} set ${n+1} kilograms" value="${esc(q.w)}" placeholder="${esc(prev.w||t.w||"kg")}"><input id="r_${e.id}_${n}" data-s="${e.id}|${n}|r" inputmode="numeric" autocomplete="off" aria-label="${x[h]} set ${n+1} ${x[3]=="s"?"seconds":"reps"}" value="${esc(q.r)}" placeholder="${x[3]=="s"?"sec":"reps"} ${e.lo}"><button id="t_${e.id}_${n}" data-a="set" data-v="${e.id}|${n}|${e.lo}|${esc(t.w)}" aria-label="Set ${n+1} done" aria-pressed="${!!q.d}">${q.d?"×":""}</button></div>`}).join("")+`</div>`}).join("")+(d.min||deload(w)?"":ck("tick",s.fin,d.ck?.[slug(s.fin)],s.fin))+`</section>`}
- else if(k>=DAY1){const r=REST[i]||["Easy movement",["30 minute walk"]];work=`<section><h3><span class="hl">${r[0]}</span></h3>${r[1].map(t=>ck("tick",t,d.ck?.[slug(t)],t)).join("")}</section>`}
+ else if(k>=DAY1){const r=d.skip?["No workout today",["10 to 15 minute walk, if you can"]]:REST[i]||["Easy movement",["30 minute walk"]],lf=w&&i==6?sched(w).left:[];work=`<section><h3><span class="hl">${r[0]}</span></h3>${d.skip?`<p>It moves to the next free day this week.</p><button id="skip" data-a="skip">I can train after all</button>`:""}${lf.length?`<p class="note sm">${lf.map(n=>SES[n]).join(" and ")} didn't fit this week. Let it go. Monday starts fresh.</p>`:""}${r[1].map(t=>ck("tick",t,d.ck?.[slug(t)],t)).join("")}</section>`}
  const food=`<section><h3><span class="hl">Food</span></h3><div id="ptot">${pTot()}</div>`+(k>=DAY1?meals(k).map(m=>{const x=ML[m.id];return`<div class="meal">${ck("eat",m.s,m.on,`<strong>${SL[m.s]}</strong> ${x[0]}<br><span class="sm soft">about ${x[2]} kcal, ${x[3]} g protein</span>`)}<button id="sw_${m.s}" data-a="swap" data-v="${m.s}" aria-label="Swap ${SL[m.s]}">Swap</button></div>`}).join(""):"")+
- (d.x||[]).map((x,n)=>`<div class="meal"><span>${esc(x.t)} <span class="sm soft">${esc(x.k)} kcal, ${esc(x.p)} g</span></span><button id="dx_${n}" data-a="delx" data-v="${n}">Remove</button></div>`).join("")+
- `<p style="margin:14px 0 6px"><strong>Ate something else?</strong></p><input id="f_xt" data-d="xt" value="${esc(draft.xt)}" placeholder="2 lumpia and half cup pancit" aria-label="What you ate"><div class="row" style="margin-top:8px">${ai?`<button id="est" data-a="est" ${busy?"disabled":""}>${busy?"Estimating":"Estimate with Claude"}</button>`:""}${photo?`<button id="snap" data-a="snap" ${busy?"disabled":""}>Use a photo</button><input type="file" id="pic" accept="image/jpeg,image/png,image/webp" hidden>`:""}</div><div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="f_xk" data-d="xk" inputmode="decimal" value="${esc(draft.xk)}" placeholder="kcal" aria-label="Calories"><input id="f_xp" data-d="xp" inputmode="decimal" value="${esc(draft.xp)}" placeholder="protein g" aria-label="Protein grams"><button id="addx" data-a="addx">Add</button></div><p class="sm" role="status">${esc(msg)}</p></section>`;
+ (d.x||[]).map((x,n)=>`<div class="fx"><span>${esc(x.t)}<br><span class="sm soft">${esc(x.k)} kcal, ${esc(x.p)} g protein</span></span><div class="row"><button id="qm_${n}" data-a="qty" data-v="${n}|-0.5" aria-label="Half a portion less">−</button><span>${x.q||1}</span><button id="qp_${n}" data-a="qty" data-v="${n}|0.5" aria-label="Half a portion more">+</button><button id="dx_${n}" data-a="delx" data-v="${n}" class="soft" aria-label="Remove ${esc(x.t)}">×</button></div></div>`).join("")+
+ `<p style="margin:14px 0 6px"><strong>${k>=DAY1?"Ate something else?":"What did you eat?"}</strong></p><input id="f_xt" data-d="xt" value="${esc(draft.xt)}" placeholder="Search food: adobo, rice, latte" aria-label="Search food" autocomplete="off"><div id="res">${pRes()}</div><div class="row" style="margin-top:8px">${ai?`<button id="est" data-a="est" ${busy?"disabled":""}>${busy?"Estimating":"Estimate with Claude"}</button>`:""}${photo?`<button id="snap" data-a="snap" ${busy?"disabled":""}>Use a photo</button><input type="file" id="pic" accept="image/jpeg,image/png,image/webp" hidden>`:""}</div><p class="sm soft" style="margin:12px 0 4px">Not listed? Type its name above, then its numbers.</p><div class="row" style="flex-wrap:nowrap"><input id="f_xk" data-d="xk" inputmode="decimal" value="${esc(draft.xk)}" placeholder="kcal" aria-label="Calories"><input id="f_xp" data-d="xp" inputmode="decimal" value="${esc(draft.xp)}" placeholder="protein g" aria-label="Protein grams"><button id="addx" data-a="addx">Add</button></div><p class="sm" role="status">${esc(msg)}</p></section>`;
  const body=`<section><h3><span class="hl">Numbers</span></h3><div class="two">${fld("kg","Weight, kg",d.kg)}${fld("steps","Steps",d.steps)}${fld("sleep","Sleep, hours",d.sleep)}</div>${i==6||RUN[k]||ONEOFF[k]||k.slice(8)=="01"||d.waist?`<div class="two" style="margin-top:10px">${["waist","hips","thigh","arm"].map(f=>fld(f,f[0].toUpperCase()+f.slice(1)+", inches",d[f])).join("")}</div>`:""}</section>`;
- const list=(t,a)=>`<section><h3><span class="hl">${t}</span></h3>${a.map(x=>ck("tick",x,d.ck?.[slug(x)],esc(x))).join("")}</section>`;
+ const list=(t,a)=>`<section><h3><span class="hl">${t}</span></h3>${a.map(x=>ck("tick",x,d.ck?.[slug(x)]&&d.ck[slug(x)]!="drop",esc(x)+(d.ck?.[slug(x)]=="drop"?' <span class="sm soft">(let go)</span>':""))).join("")}</section>`;
+ const cl=carried(k),from=c=>c.o==add(k,-1)?"yesterday":fmt(c.o,{month:"short",day:"numeric"}),roll=cl.length&&!d.min?`<section id="roll"><h3><span class="hl">Moved from earlier</span></h3>${cl.map((c,n)=>`<div class="meal">${ck("ctick",c.o+"|"+(c.id??"b"+c.n),c.on,esc(c.t)+` <span class="sm soft">from ${from(c)}</span>`)}${c.on?"":`<button id="cd_${n}" data-a="cdrop" data-v="${c.o}|${c.id??"b"+c.n}">Let go</button>`}</div>`).join("")}${cl.filter(c=>!c.on).length>4?`<button id="cda" data-a="cdrop" data-v="all" style="margin-top:8px">Let all of these go</button>`:""}</section>`:"";
+ const late=(o,t,items)=>o>=DAY1&&items.some(x=>!day(o).ck?.[slug(x)])?`<section><h3><span class="hl">${t}</span></h3>${items.map(x=>{const v=day(o).ck?.[slug(x)];return ck("late",o+"|"+x,v,esc(x))}).join("")}</section>`:"";
  const SY={t:"•",x:"×",m:">",n:"–",e:"○"};
- const bj=`<section><h3><span class="hl">Rapid log</span></h3><p class="sm soft" style="margin:0 0 6px">Tap the bullet: • to do, × done, > moved to tomorrow, ○ event, – note.</p>${(d.bj||[]).map((b,n)=>`<div class="bj"><button id="b_${n}" data-a="bul" data-v="${n}" aria-label="Change bullet">${SY[b.s]||"•"}</button><span class="${b.s=="x"?"x":""}">${esc(b.t)}</span><button id="bd_${n}" data-a="delb" data-v="${n}" aria-label="Delete entry" class="soft">⌫</button></div>`).join("")}<form class="row" style="flex-wrap:nowrap" id="bform"><input id="f_bj" data-d="bj" value="${esc(draft.bj)}" placeholder="Add a line" aria-label="New entry"><button id="addb">Add</button></form></section>`;
+ const bj=`<section><h3><span class="hl">Rapid log</span></h3><p class="sm soft" style="margin:0 0 6px">Tap the bullet: • to do, × done, ○ event, – note. Unfinished to-dos move to the next day on their own.</p>${(d.bj||[]).map((b,n)=>`<div class="bj"><button id="b_${n}" data-a="bul" data-v="${n}" aria-label="Change bullet">${SY[b.s]||"•"}</button><span class="${b.s=="x"?"x":""}">${esc(b.t)}</span><button id="bd_${n}" data-a="delb" data-v="${n}" aria-label="Delete entry" class="soft">⌫</button></div>`).join("")}<form class="row" style="flex-wrap:nowrap" id="bform"><input id="f_bj" data-d="bj" value="${esc(draft.bj)}" placeholder="Add a line" aria-label="New entry"><button id="addb">Add</button></form></section>`;
  const refl=`<section><h3><span class="hl">Tonight</span></h3><label for="f_j" style="font-size:16px">${ASK[((diff(DAY1,k)%ASK.length)+ASK.length)%ASK.length]}</label><textarea id="f_j" data-f="j" rows="4" style="margin-top:6px">${esc(d.j)}</textarea></section>`;
  return`<div class="dayhead"><button id="prev" data-a="go" data-v="-1" aria-label="Previous day" ${k==FIRST?"disabled":""}>‹</button><div><h2>${fmt(k,{weekday:"long",month:"long",day:"numeric"})}</h2><span class="soft">${k>=DAY1?`Day ${diff(DAY1,k)+1} of 365`:"Getting ready"}${p?`, week ${w}, ${p.n}${deload(w)?" (deload)":""}`:""}</span></div><button id="next" data-a="go" data-v="1" aria-label="Next day" ${k==LAST?"disabled":""}>›</button></div>
- <div id="pprog">${pProg()}</div>${w?`<p class="focus"><span class="hl">This week: ${FOC[w-1]}</span></p>`:""}
+ ${k==today&&days[add(k,-1)]&&!day(add(k,-1)).closed?`<p class="note row" style="justify-content:space-between"><span>Yesterday isn't finished yet.</span><button id="yest" data-a="yest">Finish it</button></p>`:""}<div id="pprog">${pProg()}</div>${w?`<p class="focus"><span class="hl">This week: ${FOC[w-1]}</span></p>`:""}
  <div class="row">${k!=today&&today>=FIRST&&today<=LAST?`<button id="today" data-a="today">Back to today</button>`:""}${k>=DAY1?`<button id="min" data-a="min" aria-pressed="${!!d.min}">${d.min?"Back to the full day":"Hard day? Do the minimum"}</button>`:""}</div>
- <div class="cols"><div>${k>=DAY1?`<section><h3><span class="hl">Habits</span></h3><div id="phab">${pHab()}</div></section>`:""}${d.min?"":list(RUN[k]?"Before Day 1":"Today's list",tasks(k))}${i==6&&!d.min&&k>=DAY1&&w<52?list("Batch cook, 90 minutes",batch(w+1)):""}${work}</div>
- <div>${food}${i==5&&k>=DAY1&&w<52&&!d.min?list("Shopping for week "+(w+1),shop(w+1)):""}${body}${bj}${refl}</div></div>`}
+ <div class="cols"><div>${k>=DAY1?`<section><h3><span class="hl">Habits</span></h3><div id="phab">${pHab()}</div></section>`:""}${d.min?"":roll+list(RUN[k]?"Before Day 1":"Today's list",tasks(k))}${i==6&&!d.min&&k>=DAY1&&w<52?list("Batch cook, 90 minutes",batch(w+1)):""}${!d.min&&w&&i==0&&canShow(k)?late(add(k,-1),"Batch cook, not finished yet",batch(w)):""}${work}</div>
+ <div>${food}${!d.min&&w&&(i==6||i==0)&&w<52&&canShow(k)?late(add(k,i==6?-1:-2),"Shopping, not finished yet",shop(i==6?w+1:w)):""}${i==5&&k>=DAY1&&w<52&&!d.min?list("Shopping for week "+(w+1),shop(w+1)):""}${body}${bj}${refl}<div id="pclose">${vClose(k)}</div></div></div>`}
 function vMonth(){const m=MONTHS[mon],n=new Date(2027,mon+1,0).getDate(),ks=Array.from({length:n},(_,i)=>`2027-${pad(mon+1)}-${pad(i+1)}`),hs=habits(ks[n-1]),today=key(new Date());
  const past=ks.filter(k=>k<=today),kept=past.filter(k=>score(k)>=.6).length;
  return`<div class="dayhead"><button id="mp" data-a="mon" data-v="-1" aria-label="Previous month" ${mon?"":"disabled"}>‹</button><div><h2>${m[0]}: ${m[1]}</h2><span class="soft">${m[2]}</span></div><button id="mn" data-a="mon" data-v="1" aria-label="Next month" ${mon<11?"":"disabled"}>›</button></div>
@@ -354,16 +544,16 @@ function chart(){const s=$("#chart");if(!s)return;const W=s.clientWidth,H=300,ws
 function vPlan(){const p=ph(planW),h=cfg.venue=="home"?1:0,DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],mk=add(W1,(planW-1)*7);
  return`<h2><span class="hl">Settings</span></h2><div class="two" style="margin:10px 0 6px"><label for="c_venue">Where I train<select id="c_venue" data-c="venue"><option value="gym" ${h?"":"selected"}>Gym</option><option value="home" ${h?"selected":""}>Home, dumbbells and bands</option></select></label>${[["kcal","Calories a day"],["protein","Protein, grams"],["cook","People eating lunch and dinner"],["from","Start weight, kg"],["to","Goal weight, kg"],["stretch","Stretch weight, kg"]].map(([f,l])=>`<label for="c_${f}">${l}<input id="c_${f}" data-c="${f}" inputmode="numeric" value="${esc(cfg[f])}"></label>`).join("")}</div><p class="sm soft">Calories can't go below 1,200. Deload weeks and December add 300 automatically. Once you log a 10,000 step day, your target stays at 10,000 for good.</p>${window.phone?`<section style="margin-top:20px"><h3><span class="hl">Backup</span></h3><p class="sm">Your journal is saved only on this phone. Save a copy every Sunday.</p><div class="row"><button id="bk" data-a="backup">Save a backup</button><button id="rs" data-a="restore">Restore from a backup</button><input type="file" id="bkf" accept=".json,application/json" hidden></div><p class="sm" role="status">${esc(note)}</p></section>`:""}
  <div class="dayhead" style="margin-top:28px"><button id="wp" data-a="pw" data-v="-1" aria-label="Previous week" ${planW>1?"":"disabled"}>‹</button><div><h2>Week ${planW}: ${p.n}</h2><span class="soft">Starts ${fmt(mk,{month:"long",day:"numeric"})}${deload(planW)?". Deload":""}</span></div><button id="wn" data-a="pw" data-v="1" aria-label="Next week" ${planW<52?"":"disabled"}>›</button></div><p>${p.why}</p>
- <div class="cols">${[0,1,3,4].map(i=>{const s=session(add(mk,i));return`<section><h3>${DN[i]}: ${s.name}</h3><table><tbody>${s.list.map(e=>`<tr><td>${EX[e.id][h]}</td><td style="white-space:nowrap">${e.s} × ${e.lo}-${e.hi}</td></tr>`).join("")}</tbody></table></section>`}).join("")}
+ <div class="cols">${[0,1,3,4].map(i=>{const s=sess(planW,DOWS[i]);return`<section><h3>${DN[i]}: ${s.name}</h3><table><tbody>${s.list.map(e=>`<tr><td>${EX[e.id][h]}</td><td style="white-space:nowrap">${e.s} × ${e.lo}-${e.hi}</td></tr>`).join("")}</tbody></table></section>`}).join("")}
  <section><h3>Menu</h3><table class="stack"><thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Snack</th><th>Dinner</th></tr></thead><tbody>${DN.map((n,i)=>{const m=menu(planW,i);return`<tr><td><strong>${n}</strong></td>${["b","l","s","d"].map(s=>`<td>${ML[m[s]][0]}</td>`).join("")}</tr>`}).join("")}</tbody></table></section>
  <section><h3>Shopping list</h3><ul>${shop(planW).map(x=>`<li>${x}</li>`).join("")}</ul></section></div>
  <h2><span class="hl">The seven phases</span></h2><table class="stack"><thead><tr><th>Phase</th><th>Dates</th><th>Weight by the end</th><th>Steps a day</th></tr></thead><tbody>${PH.map((q,i)=>`<tr><td><strong>${q.n}</strong></td><td>${fmt(add(W1,(q.a-1)*7),{month:"short",day:"numeric"})} to ${fmt(clamp(add(W1,q.b*7-1)),{month:"short",day:"numeric"})}</td><td>${planned()?Math.round(at(LINE[i+1][1])*10)/10+" kg":""}</td><td>${q.steps.toLocaleString()}</td></tr>`).join("")}</tbody></table>
  <div class="cols"><section><h3><span class="hl">Habits</span></h3><p class="sm soft">They arrive a few at a time on purpose. Tap to switch one off.</p>${[...HAB,...cfg.add].map(q=>ck("off",q[0],!cfg.off[q[0]],`${esc(q[1])} <span class="sm soft">from ${fmt(q[3],{month:"short",day:"numeric"})}</span>`)).join("")}<form class="row" style="flex-wrap:nowrap;margin-top:8px" id="hform"><input id="f_nh" data-d="nh" value="${esc(draft.nh)}" placeholder="Add your own habit" aria-label="New habit"><button id="addh">Add</button></form></section>
- <section><h3><span class="hl">House rules</span></h3><ul><li>Never miss twice. One bad day is noise, two is a new habit.</li><li>Minimum day: water, protein, and the first two lifts or a 15 minute walk. It counts in full.</li><li>Hit the top of the rep range on every set, then add weight. The day page tells you when.</li><li>If a lift drops three weeks in a row, eat or sleep more before you cut more.</li><li>If your belly domes along the midline during core work, stop that move and do dead bugs. A pelvic floor or postnatal physio can check for abdominal separation.</li><li>See your doctor before starting if you're pregnant, breastfeeding, on medication, or have a heart, kidney or joint condition. Creatine and a calorie deficit both need that check.</li><li>Sharp pain, dizziness or chest pain: stop and get checked.</li></ul></section></div>`}
+ <section><h3><span class="hl">House rules</span></h3><ul><li>Never miss twice. One bad day is noise, two is a new habit.</li><li>Missed a workout? It slides to the next free day, never two in one day. Sunday stays free. What doesn't fit by Saturday is dropped.</li><li>Unfinished tasks move forward until you do them or let them go. Weekly ones expire after 6 days. Habits never pile up.</li><li>Minimum day: water, protein, and the first two lifts or a 15 minute walk. It counts in full.</li><li>Hit the top of the rep range on every set, then add weight. The day page tells you when.</li><li>If a lift drops three weeks in a row, eat or sleep more before you cut more.</li><li>If your belly domes along the midline during core work, stop that move and do dead bugs. A pelvic floor or postnatal physio can check for abdominal separation.</li><li>See your doctor before starting if you're pregnant, breastfeeding, on medication, or have a heart, kidney or joint condition. Creatine and a calorie deficit both need that check.</li><li>Sharp pain, dizziness or chest pain: stop and get checked.</li></ul></section></div>`}
 // ----- render -----
 const V={day:vDay,month:vMonth,year:vYear,body:vBody,plan:vPlan};
 function render(){findLock();const id=document.activeElement?.id;$("#nav").innerHTML=Object.keys(V).map(t=>`<button id="n_${t}" data-a="tab" data-v="${t}" aria-pressed="${t==tab}">${t[0].toUpperCase()+t.slice(1)}</button>`).join("");$("#app").innerHTML=V[tab]();for(const t of document.querySelectorAll(".stack"))for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=t.rows[0].cells[i].textContent);if(id)document.getElementById(id)?.focus({preventScroll:true});chart()}
-function bits(){findLock();for(const[i,f]of[["#pprog",pProg],["#phab",pHab],["#ptot",pTot]]){const e=$(i);if(e)e.innerHTML=f()}}
+function bits(){findLock();for(const[i,f]of[["#pprog",pProg],["#phab",pHab],["#ptot",pTot],["#res",pRes],["#pclose",()=>vClose(cur)]]){const e=$(i);if(e)e.innerHTML=f()}}
 let tick;function rest(s){clearInterval(tick);const end=Date.now()+s*1e3,b=$("#rest");b.hidden=false;const f=()=>{const l=Math.ceil((end-Date.now())/1e3);if(l<=0){b.textContent="Go. Next set";clearInterval(tick);setTimeout(()=>b.hidden=true,6000)}else b.textContent=`Rest ${Math.floor(l/60)}:${pad(l%60)}, tap to skip`};f();tick=setInterval(f,500)}
 $("#rest").onclick=()=>{clearInterval(tick);$("#rest").hidden=true};
 function addX(t,k,p){edit(cur,d=>(d.x??=[]).push({t:String(t).slice(0,140),k:Math.max(0,Math.round(k)),p:Math.max(0,Math.round(p))}))}
@@ -373,15 +563,22 @@ async function est(img){const at=cur,t=(draft.xt||"").trim();if(!img&&!t){msg="W
  catch(e){msg=e.code=="rate_limited"?"Too many estimates right now. Type the numbers instead.":e.code=="not_granted"?"Claude isn't allowed on this page. Type the numbers instead.":"That estimate didn't work. Type the numbers instead."}busy=false;render()}
 const A={backup(){flush().then(()=>window.phone.save()).then(t=>{note=t;render()});return 1},restore(){$("#bkf").click();return 1},tab(v){tab=v;scrollTo(0,0)},go(v){cur=clamp(add(cur,+v));msg="";scrollTo(0,0)},today(){cur=clamp(key(new Date()))},day(v){cur=v;tab="day";scrollTo(0,0)},mon(v){mon=Math.min(11,Math.max(0,mon+ +v))},openm(v){mon=+v;tab="month";scrollTo(0,0)},pw(v){planW=Math.min(52,Math.max(1,planW+ +v))},
  hab(v){const on=has(cur,v);edit(cur,d=>(d.h??={})[v]=!on)},tick(v){edit(cur,d=>{d.ck??={};d.ck[slug(v)]=!d.ck[slug(v)]})},min(){edit(cur,d=>d.min=!d.min)},venue(){const v=ven(cur)=="gym"?"home":"gym";edit(cur,d=>{d.v=v;for(const t of Object.values(d.tr||{}))if(!t.s.some(s=>s?.d))t.v=v})},
- set(v){const[id,n,lo,tw]=v.split("|");let on;edit(cur,d=>{const t=((d.tr??={})[id]??={v:ven(cur),s:[]});while(t.s.length<=+n)t.s.push({});const s=t.s[n],pr=t.s[n-1]||{};on=s.d=!s.d;if(on){if(!s.w&&(pr.w||tw))s.w=pr.w||tw;if(!s.r)s.r=lo}});if(on)rest(EX[id][3]=="c"?120:75)},
+ set(v){const[id,n,lo,tw]=v.split("|"),si=sidx(cur);let on;edit(cur,d=>{d.ses??=si;const t=((d.tr??={})[id]??={v:ven(cur),s:[]});while(t.s.length<=+n)t.s.push({});const s=t.s[n],pr=t.s[n-1]||{};on=s.d=!s.d;if(on){if(!s.w&&(pr.w||tw))s.w=pr.w||tw;if(!s.r)s.r=lo}});if(on)rest(EX[id][3]=="c"?120:75)},
  eat(v){edit(cur,d=>{const m=((d.m??={})[v]??={});m.on=!m.on;m.id??=menu(wk(cur),dow(cur))[v]})},
  swap(v){const at=meals(cur).find(m=>m.s==v).id,l=Object.keys(ML).filter(i=>ML[i][1]==ML[at][1]&&i!="fam"),n=l[(l.indexOf(at)+1)%l.length];edit(cur,d=>((d.m??={})[v]??={}).id=n)},
- delx(v){edit(cur,d=>d.x.splice(+v,1))},addx(){const k=num(draft.xk);if(!(draft.xt||"").trim()||k==null){msg="Add a name and calories.";return}addX(draft.xt.trim(),k,num(draft.xp)||0);draft.xt=draft.xk=draft.xp="";msg=""},
+ delx(v){edit(cur,d=>d.x.splice(+v,1))},food(v){const f=found[+v];if(!f)return;edit(cur,d=>(d.x??=[]).push({t:f.t,k:Math.round(f.k),p:Math.round(f.p),q:1,u:[f.k,f.p]}));draft.xt="";msg="Added "+f.t},
+ qty(v){const[n,s]=v.split("|").map(Number);edit(cur,d=>{const x=d.x[n],q=x.q||1,nq=Math.max(.5,q+s);x.u??=[x.k/q,x.p/q];x.k=Math.round(x.u[0]*nq);x.p=Math.round(x.u[1]*nq);x.q=nq})},
+ late(v){const i=v.indexOf("|"),o=v.slice(0,i),s=slug(v.slice(i+1));edit(o,d=>{d.ck??={};d.ck[s]=!d.ck[s]})},
+ skip(){edit(cur,d=>d.skip=!d.skip)},close(){edit(cur,d=>d.closed=new Date().toISOString());flush();setTimeout(()=>$("#close")?.scrollIntoView({block:"center"}))},reopen(){edit(cur,d=>delete d.closed)},
+ yest(){cur=add(cur,-1);setTimeout(()=>$("#close")?.scrollIntoView({block:"center"}))},
+ ctick(v){const[o,t]=v.split("|"),c=carried(cur).find(c=>c.o==o&&(c.id??"b"+c.n)==t);if(c)edit(o,d=>{if(c.id)(d.ck??={})[c.id]=c.on?false:cur;else{const b=d.bj[c.n];b.s=c.on?"t":"x";if(c.on)delete b.done;else b.done=cur}})},
+ cdrop(v){const l=carried(cur).filter(c=>!c.on&&(v=="all"||c.o+"|"+(c.id??"b"+c.n)==v));for(const c of l)edit(c.o,d=>{if(c.id)(d.ck??={})[c.id]="drop";else d.bj[c.n].s="n"})},
+ addx(){const k=num(draft.xk);if(!(draft.xt||"").trim()||k==null){msg="Add a name and calories.";return}addX(draft.xt.trim(),k,num(draft.xp)||0);draft.xt=draft.xk=draft.xp="";msg=""},
  est(){est();return 1},snap(){$("#pic").click();return 1},
- bul(v){const b=day(cur).bj[v],o=["t","x","m","e","n"],n=o[(o.indexOf(b.s)+1)%5],nx=add(cur,1);if(n=="m"&&nx<=LAST&&!(day(nx).bj||[]).some(q=>q.t==b.t))edit(nx,d=>(d.bj??=[]).push({t:b.t,s:"t",f:cur}));if(b.s=="m"&&day(nx).bj)edit(nx,d=>d.bj=d.bj.filter(q=>!(q.t==b.t&&q.f==cur&&q.s=="t")));edit(cur,d=>d.bj[v].s=n)},delb(v){edit(cur,d=>d.bj.splice(+v,1))},
+ bul(v){const b=day(cur).bj[v],o=["t","x","e","n"],n=o[(o.indexOf(b.s)+1)%4],nx=add(cur,1);if(b.s=="m"&&day(nx).bj)edit(nx,d=>d.bj=d.bj.filter(q=>!(q.t==b.t&&q.f==cur&&q.s=="t")));edit(cur,d=>d.bj[v].s=n)},delb(v){edit(cur,d=>d.bj.splice(+v,1))},
  use(v){setCfg(c=>c.kcal=+v)},off(v){setCfg(c=>c.off[v]=!c.off[v])}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled&&A[b.dataset.a](b.dataset.v)!==1)render()});
-document.addEventListener("input",e=>{const t=e.target,x=t.dataset;if(x.d)draft[x.d]=t.value;else if(x.f){edit(cur,d=>d[x.f]=t.value);bits()}else if(x.s){const[id,n,f]=x.s.split("|");edit(cur,d=>{const q=((d.tr??={})[id]??={v:ven(cur),s:[]});while(q.s.length<=+n)q.s.push({});q.s[n][f]=t.value})}});
+document.addEventListener("input",e=>{const t=e.target,x=t.dataset;if(x.d){draft[x.d]=t.value;if(x.d=="xt")$("#res").innerHTML=pRes()}else if(x.f){edit(cur,d=>d[x.f]=t.value);bits()}else if(x.s){const[id,n,f]=x.s.split("|"),si=sidx(cur);edit(cur,d=>{d.ses??=si;const q=((d.tr??={})[id]??={v:ven(cur),s:[]});while(q.s.length<=+n)q.s.push({});q.s[n][f]=t.value})}});
 document.addEventListener("change",e=>{const t=e.target,c=t.dataset.c;if(t.id=="pic"&&t.files[0])est(t.files[0]);if(t.id=="bkf"&&t.files[0])window.phone.load(t.files[0]).then(()=>location.reload(),()=>{note="That file isn't a journal backup. Nothing changed.";render()});if(!c)return;if(c=="venue")setCfg(s=>s.venue=t.value);else{const lim={kcal:[1200,3000],protein:[50,200],cook:[1,12],from:[35,200],to:[35,200],stretch:[35,200]}[c],n=num(t.value);if(n!=null)setCfg(s=>s[c]=Math.round(Math.min(lim[1],Math.max(lim[0],n))*10)/10);t.value=cfg[c]??""}setTimeout(render)});
 document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id=="bform"&&(draft.bj||"").trim()){edit(cur,d=>(d.bj??=[]).push({t:draft.bj.trim(),s:"t"}));draft.bj=""}if(e.target.id=="hform"&&(draft.nh||"").trim()){const t=draft.nh.trim().slice(0,80),n=key(new Date());setCfg(c=>c.add.push(["c"+Date.now(),t,t.slice(0,12),n<DAY1?DAY1:n]));draft.nh=""}render()});
 document.addEventListener("toggle",e=>{const k=e.target.dataset?.k;if(k)e.target.open?open.add(k):open.delete(k)},true);
